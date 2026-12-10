@@ -1,18 +1,16 @@
 import { getScenarioTemplate } from "../data/scenarios";
-import { SKILL_PACKS } from "../data/skills";
 import type {
   BriefState,
   DraftFieldKey,
   DraftFields,
   GeneratedBriefResult,
-  PresetFieldKey,
-  PresetFields,
   ScenarioId
 } from "../types/brief";
 
 export const DEFAULT_SCENARIO_ID: ScenarioId = "web";
 export const MAX_FEATURES = 3;
 export const MIN_FEATURES = 1;
+export const TOTAL_DRAFT_FIELDS = 8;
 
 const ALL_DRAFT_KEYS: DraftFieldKey[] = [
   "projectName",
@@ -32,26 +30,20 @@ function cloneDraft(draft: DraftFields): DraftFields {
   };
 }
 
-function clonePreset(preset: PresetFields): PresetFields {
-  return { ...preset };
-}
-
 export function createInitialState(scenarioId: ScenarioId = DEFAULT_SCENARIO_ID): BriefState {
   const template = getScenarioTemplate(scenarioId);
   return {
     scenarioId,
     draft: cloneDraft(template.exampleDraft),
-    dirtyFields: {},
-    customPresets: {},
-    selectedSkillIds: []
+    dirtyFields: {}
   };
 }
 
 /**
- * 切换场景时：
+ * 切换产品类型时：
  * - 用户已修改过的业务字段保留不丢
- * - 未修改过（仍为示例态）的业务字段随新场景替换示例
- * - 工程预设随新场景切换（若该场景未单独自定义过）
+ * - 未修改过（仍为示例态）的业务字段随新产品类型替换示例
+ * - 内置工程预设随产品类型自动切换
  */
 export function switchScenario(state: BriefState, nextScenarioId: ScenarioId): BriefState {
   if (state.scenarioId === nextScenarioId) {
@@ -153,60 +145,6 @@ export function removeFeatureItem(state: BriefState, index: number): BriefState 
   };
 }
 
-export function getEffectivePreset(state: BriefState): PresetFields {
-  const custom = state.customPresets[state.scenarioId];
-  if (custom) {
-    return clonePreset(custom);
-  }
-  return clonePreset(getScenarioTemplate(state.scenarioId).defaultPreset);
-}
-
-export function isPresetCustomized(state: BriefState): boolean {
-  return Boolean(state.customPresets[state.scenarioId]);
-}
-
-export function updatePresetField(
-  state: BriefState,
-  key: PresetFieldKey,
-  value: string
-): BriefState {
-  const current = getEffectivePreset(state);
-  return {
-    ...state,
-    customPresets: {
-      ...state.customPresets,
-      [state.scenarioId]: {
-        ...current,
-        [key]: value
-      }
-    }
-  };
-}
-
-export function resetScenarioPreset(state: BriefState): BriefState {
-  if (!state.customPresets[state.scenarioId]) {
-    return state;
-  }
-  const nextCustomPresets = { ...state.customPresets };
-  delete nextCustomPresets[state.scenarioId];
-  return {
-    ...state,
-    customPresets: nextCustomPresets
-  };
-}
-
-export function toggleSkillPack(state: BriefState, skillId: string): BriefState {
-  const exists = state.selectedSkillIds.includes(skillId);
-  const nextIds = exists
-    ? state.selectedSkillIds.filter((id) => id !== skillId)
-    : [...state.selectedSkillIds, skillId];
-
-  return {
-    ...state,
-    selectedSkillIds: nextIds
-  };
-}
-
 export function restoreExamples(state: BriefState): BriefState {
   const template = getScenarioTemplate(state.scenarioId);
   return {
@@ -259,9 +197,13 @@ function placeholderFor(key: DraftFieldKey, isCli: boolean): string {
   }
 }
 
+export function countFilledFeatures(features: string[]): number {
+  return features.filter((item) => item.trim().length > 0).slice(0, MAX_FEATURES).length;
+}
+
 export function generateBrief(state: BriefState): GeneratedBriefResult {
   const template = getScenarioTemplate(state.scenarioId);
-  const preset = getEffectivePreset(state);
+  const preset = template.defaultPreset;
   const missingFields: DraftFieldKey[] = [];
 
   const readText = (key: Exclude<DraftFieldKey, "features">): string => {
@@ -274,7 +216,6 @@ export function generateBrief(state: BriefState): GeneratedBriefResult {
   };
 
   const projectName = readText("projectName");
-  const communication = preset.communicationStyle.trim() || template.defaultPreset.communicationStyle;
   const summary = readText("summary");
   const audience = readText("audience");
   const painPoint = readText("painPoint");
@@ -295,16 +236,12 @@ export function generateBrief(state: BriefState): GeneratedBriefResult {
   const nonGoals = readText("nonGoals");
   const appearance = readText("appearance");
   const acceptance = readText("acceptance");
-  const dataStorage = preset.dataStorage.trim() || template.defaultPreset.dataStorage;
-  const techStack = preset.techStack.trim() || template.defaultPreset.techStack;
-  const workingPrinciples =
-    preset.workingPrinciples.trim() || template.defaultPreset.workingPrinciples;
 
   const sections: string[] = [
     `# 项目需求：${projectName}`,
     "",
     "## 背景与沟通方式",
-    communication,
+    preset.communicationStyle,
     "",
     "## 这是什么",
     summary,
@@ -328,28 +265,14 @@ export function generateBrief(state: BriefState): GeneratedBriefResult {
     acceptance,
     "",
     "## 数据保存方式",
-    dataStorage,
+    preset.dataStorage,
     "",
     "## 技术栈与组件库",
-    techStack,
+    preset.techStack,
     "",
     "## 做事方式",
-    workingPrinciples
+    preset.workingPrinciples
   ];
-
-  const selectedSkills = SKILL_PACKS.filter((skill) =>
-    state.selectedSkillIds.includes(skill.id)
-  );
-  if (selectedSkills.length > 0) {
-    sections.push(
-      "",
-      "## 推荐搭配的开源 Skills（可选）",
-      "发完以上需求后，可在当前 Coding Agent 中按需搭配以下开源 Skills：",
-      ...selectedSkills.map(
-        (skill) => `- **${skill.name}**：${skill.summary}（${skill.url}）`
-      )
-    );
-  }
 
   return {
     markdown: sections.join("\n"),
@@ -364,7 +287,6 @@ export function buildDownloadFilename(projectName: string, scenarioId: ScenarioI
     return `${scenarioId}-brief.md`;
   }
 
-  // CLI 场景常见写法如 "配置同步助手 / 命令名：mytool"，优先提取命令名或整段转 slug
   const cmdMatch = trimmed.match(/命令名[:：]\s*([a-zA-Z0-9_-]+)/i);
   const rawBase = cmdMatch ? cmdMatch[1] : trimmed;
 

@@ -1,13 +1,11 @@
 import { SCENARIO_MAP } from "../data/scenarios";
-import { SKILL_PACKS } from "../data/skills";
 import { createInitialState } from "./brief";
-import type { BriefState, PresetFields, ScenarioId, ThemeMode } from "../types/brief";
+import type { BriefState, ScenarioId, ThemeMode } from "../types/brief";
 
 export const BRIEF_STORAGE_KEY = "brief:state:v1";
 export const THEME_STORAGE_KEY = "brief:theme";
 
 const VALID_SCENARIO_IDS = new Set<string>(Object.keys(SCENARIO_MAP));
-const VALID_SKILL_IDS = new Set<string>(SKILL_PACKS.map((s) => s.id));
 
 function isRecord(value: unknown): value is Record<string, unknown> {
   return typeof value === "object" && value !== null && !Array.isArray(value);
@@ -15,16 +13,6 @@ function isRecord(value: unknown): value is Record<string, unknown> {
 
 function asString(value: unknown, fallback = ""): string {
   return typeof value === "string" ? value : fallback;
-}
-
-function isValidPreset(value: unknown): value is PresetFields {
-  if (!isRecord(value)) return false;
-  return (
-    typeof value.communicationStyle === "string" &&
-    typeof value.dataStorage === "string" &&
-    typeof value.techStack === "string" &&
-    typeof value.workingPrinciples === "string"
-  );
 }
 
 export function loadBriefState(): BriefState {
@@ -56,22 +44,6 @@ export function loadBriefState(): BriefState {
       }
     }
 
-    const customPresets: BriefState["customPresets"] = {};
-    if (isRecord(parsed.customPresets)) {
-      for (const id of Object.keys(SCENARIO_MAP) as ScenarioId[]) {
-        const candidate = parsed.customPresets[id];
-        if (isValidPreset(candidate)) {
-          customPresets[id] = candidate;
-        }
-      }
-    }
-
-    const selectedSkillIds = Array.isArray(parsed.selectedSkillIds)
-      ? parsed.selectedSkillIds.filter(
-          (id): id is string => typeof id === "string" && VALID_SKILL_IDS.has(id)
-        )
-      : [];
-
     return {
       scenarioId,
       draft: {
@@ -84,9 +56,7 @@ export function loadBriefState(): BriefState {
         appearance: asString(rawDraft.appearance, base.draft.appearance),
         acceptance: asString(rawDraft.acceptance, base.draft.acceptance)
       },
-      dirtyFields,
-      customPresets,
-      selectedSkillIds
+      dirtyFields
     };
   } catch {
     return createInitialState();

@@ -1,61 +1,58 @@
-import { Check, Copy, Eye } from "lucide-react";
+import { Check, Copy } from "lucide-react";
+import { TOTAL_DRAFT_FIELDS } from "../lib/brief";
 
 interface MobileFloatingBarProps {
+  scenarioLabel: string;
   missingCount: number;
   copied: boolean;
-  onJumpToPreview: () => void;
   onCopy: () => void;
 }
 
 export function MobileFloatingBar({
+  scenarioLabel,
   missingCount,
   copied,
-  onJumpToPreview,
   onCopy
 }: MobileFloatingBarProps) {
+  const filledFields = TOTAL_DRAFT_FIELDS - missingCount;
+
   return (
     <div
-      className="fixed inset-x-0 bottom-0 z-40 border-t px-4 py-2.5 backdrop-blur-md lg:hidden"
+      className="fixed inset-x-0 bottom-0 z-40 border-t px-5 py-2.5 lg:hidden"
       style={{
-        borderColor: "var(--border-subtle)",
-        backgroundColor: "color-mix(in srgb, var(--bg-card) 92%, transparent)"
+        borderColor: "var(--line)",
+        backgroundColor: "rgb(var(--bg-rgb) / 0.94)"
       }}
     >
-      <div className="mx-auto flex max-w-xl items-center justify-between gap-2.5">
-        <button
-          type="button"
-          onClick={onJumpToPreview}
-          className="inline-flex flex-1 cursor-pointer items-center justify-center gap-1.5 rounded-xl border px-3 py-2 text-xs font-medium"
-          style={{
-            borderColor: "var(--border-subtle)",
-            backgroundColor: "var(--bg-page)",
-            color: "var(--text-primary)"
-          }}
+      <div className="mx-auto flex max-w-[1160px] items-center justify-between gap-3">
+        <span
+          className="font-mono-label truncate text-[12px]"
+          style={{ color: "var(--muted)" }}
         >
-          <Eye className="h-3.5 w-3.5" />
-          <span>
-            预览{missingCount > 0 ? `（待填 ${missingCount} 项）` : "（已完整）"}
-          </span>
-        </button>
+          {scenarioLabel} ·{" "}
+          {missingCount > 0
+            ? `还有 ${missingCount} 项未填`
+            : `${filledFields}/${TOTAL_DRAFT_FIELDS} 已填`}
+        </span>
 
         <button
           type="button"
           onClick={onCopy}
-          className="inline-flex flex-1 cursor-pointer items-center justify-center gap-1.5 rounded-xl px-3 py-2 text-xs font-medium"
+          className="inline-flex shrink-0 cursor-pointer items-center justify-center gap-1.5 rounded-[var(--radius-md)] px-3.5 py-2 text-[13px] font-medium transition-opacity"
           style={{
-            backgroundColor: "var(--accent)",
-            color: "var(--accent-text)"
+            backgroundColor: "var(--ink)",
+            color: "var(--bg)"
           }}
         >
           {copied ? (
             <>
               <Check className="h-3.5 w-3.5" />
-              <span>已复制说明书</span>
+              <span>已复制</span>
             </>
           ) : (
             <>
               <Copy className="h-3.5 w-3.5" />
-              <span>一键复制</span>
+              <span>复制提示词</span>
             </>
           )}
         </button>

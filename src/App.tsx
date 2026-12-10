@@ -1,28 +1,20 @@
 import { useEffect, useMemo, useRef, useState } from "react";
-import { ShieldCheck } from "lucide-react";
+import { BlueprintPanel } from "./components/BlueprintPanel";
 import { DraftForm } from "./components/DraftForm";
-import { MarkdownPreview } from "./components/MarkdownPreview";
 import { MobileFloatingBar } from "./components/MobileFloatingBar";
-import { PresetAccordion } from "./components/PresetAccordion";
-import { ScenarioSwitcher } from "./components/ScenarioSwitcher";
-import { SkillPackSelector } from "./components/SkillPackSelector";
 import { TopBar } from "./components/TopBar";
 import { getScenarioTemplate } from "./data/scenarios";
 import {
   addFeatureItem,
   buildDownloadFilename,
   clearDraft,
+  countFilledFeatures,
   generateBrief,
-  getEffectivePreset,
-  isPresetCustomized,
   removeFeatureItem,
-  resetScenarioPreset,
   restoreExamples,
   switchScenario,
-  toggleSkillPack,
   updateDraftField,
-  updateFeatureItem,
-  updatePresetField
+  updateFeatureItem
 } from "./lib/brief";
 import {
   loadBriefState,
@@ -31,16 +23,27 @@ import {
   saveTheme
 } from "./lib/storage";
 import type {
+  BlueprintRegion,
   BriefState,
   DraftFieldKey,
-  PresetFieldKey,
   ScenarioId,
   ThemeMode
 } from "./types/brief";
 
+const REGION_TARGET_ID: Record<BlueprintRegion, string> = {
+  morphology: "scenario-group",
+  identity: "field-projectName",
+  context: "field-audience",
+  features: "field-feature-0",
+  guardrail: "field-nonGoals",
+  shell: "field-appearance",
+  acceptance: "field-acceptance"
+};
+
 export function App() {
   const [state, setState] = useState<BriefState>(() => loadBriefState());
   const [theme, setTheme] = useState<ThemeMode>(() => loadTheme());
+  const [focusedRegion, setFocusedRegion] = useState<BlueprintRegion | null>(null);
   const [copied, setCopied] = useState(false);
   const copyTimerRef = useRef<number | null>(null);
 
@@ -65,8 +68,10 @@ export function App() {
     () => getScenarioTemplate(state.scenarioId),
     [state.scenarioId]
   );
-  const effectivePreset = useMemo(() => getEffectivePreset(state), [state]);
-  const presetCustomized = isPresetCustomized(state);
+  const filledFeatures = useMemo(
+    () => countFilledFeatures(state.draft.features),
+    [state.draft.features]
+  );
 
   const handleToggleTheme = () => {
     setTheme((prev) => (prev === "dark" ? "light" : "dark"));
@@ -95,24 +100,23 @@ export function App() {
     setState((prev) => removeFeatureItem(prev, index));
   };
 
-  const handleUpdatePreset = (key: PresetFieldKey, value: string) => {
-    setState((prev) => updatePresetField(prev, key, value));
-  };
-
-  const handleResetPreset = () => {
-    setState((prev) => resetScenarioPreset(prev));
-  };
-
-  const handleToggleSkill = (skillId: string) => {
-    setState((prev) => toggleSkillPack(prev, skillId));
-  };
-
   const handleRestoreExamples = () => {
     setState((prev) => restoreExamples(prev));
   };
 
   const handleClearDraft = () => {
     setState((prev) => clearDraft(prev));
+  };
+
+  const handleSelectBlueprintRegion = (region: BlueprintRegion) => {
+    setFocusedRegion(region);
+    const targetId = REGION_TARGET_ID[region];
+    const el = document.getElementById(targetId);
+    if (!el) return;
+    el.scrollIntoView({ behavior: "smooth", block: "center" });
+    if (el instanceof HTMLInputElement || el instanceof HTMLTextAreaElement) {
+      el.focus({ preventScroll: true });
+    }
   };
 
   const markCopied = () => {
@@ -157,52 +161,44 @@ export function App() {
     URL.revokeObjectURL(url);
   };
 
-  const handleJumpToPreview = () => {
-    const target = document.getElementById("preview-pane");
-    target?.scrollIntoView({ behavior: "smooth", block: "start" });
-  };
-
   return (
     <div className="flex min-h-screen flex-col pb-16 lg:pb-0">
       <TopBar theme={theme} onToggleTheme={handleToggleTheme} />
-      <ScenarioSwitcher
-        activeScenarioId={state.scenarioId}
-        onSelect={handleSelectScenario}
-      />
 
-      <main className="mx-auto w-full max-w-[1440px] flex-1 px-4 py-6 sm:px-6">
-        <div className="grid grid-cols-1 gap-6 lg:grid-cols-[minmax(0,1fr)_minmax(0,1.08fr)] lg:items-start">
-          {/* 左侧：业务表单 + 工程预设折叠区 + 推荐开源 Skills */}
-          <div className="space-y-4">
-            <DraftForm
-              scenarioId={state.scenarioId}
-              draft={state.draft}
-              dirtyFields={state.dirtyFields}
-              onUpdateField={handleUpdateField}
-              onUpdateFeature={handleUpdateFeature}
-              onAddFeature={handleAddFeature}
-              onRemoveFeature={handleRemoveFeature}
-            />
+      <main className="mx-auto w-full max-w-[1160px] flex-1 px-5 py-7 sm:px-8 sm:py-10">
+        <div className="mb-7 max-w-[39rem]">
+          <p
+            className="font-mono-label m-0 mb-1.5 text-[12px] tracking-[0.02em]"
+            style={{ color: "var(--muted)" }}
+          >
+            AI 需求提示词生成器
+          </p>
+          <p className="m-0 text-[15px]" style={{ color: "var(--body)" }}>
+            用大白话回答下面 9 个问题，直接复制发给 Coding Agent，配套技术选型与约束会自动附带。
+          </p>
+        </div>
 
-            <PresetAccordion
-              scenarioLabel={activeTemplate.shortLabel}
-              preset={effectivePreset}
-              isCustomized={presetCustomized}
-              onUpdatePreset={handleUpdatePreset}
-              onResetPreset={handleResetPreset}
-            />
+        <div className="grid grid-cols-1 gap-8 lg:grid-cols-[minmax(0,1.08fr)_minmax(0,0.92fr)] lg:items-start">
+          <DraftForm
+            scenarioId={state.scenarioId}
+            draft={state.draft}
+            focusedRegion={focusedRegion}
+            onSelectScenario={handleSelectScenario}
+            onUpdateField={handleUpdateField}
+            onUpdateFeature={handleUpdateFeature}
+            onAddFeature={handleAddFeature}
+            onRemoveFeature={handleRemoveFeature}
+            onRegionFocus={setFocusedRegion}
+            onRegionBlur={() => setFocusedRegion(null)}
+          />
 
-            <SkillPackSelector
-              selectedIds={state.selectedSkillIds}
-              onToggle={handleToggleSkill}
-            />
-          </div>
-
-          {/* 右侧：带行号的实时 Markdown 需求说明书预览 */}
-          <MarkdownPreview
-            markdown={generated.markdown}
+          <BlueprintPanel
+            scenarioId={state.scenarioId}
+            activeRegion={focusedRegion}
+            filledFeatures={filledFeatures}
             missingCount={generated.missingCount}
             copied={copied}
+            onSelectRegion={handleSelectBlueprintRegion}
             onCopy={handleCopy}
             onDownload={handleDownload}
             onRestoreExamples={handleRestoreExamples}
@@ -211,31 +207,23 @@ export function App() {
         </div>
       </main>
 
-      <footer
-        className="border-t py-4"
-        style={{ borderColor: "var(--border-subtle)" }}
-      >
-        <div className="mx-auto flex max-w-[1440px] flex-wrap items-center justify-between gap-3 px-4 text-xs sm:px-6">
-          <div
-            className="inline-flex items-center gap-1.5"
-            style={{ color: "var(--text-secondary)" }}
-          >
-            <ShieldCheck className="h-4 w-4 shrink-0" style={{ color: "var(--accent)" }} />
-            <span>你填的内容只存在这台设备的浏览器里，不会上传。</span>
-          </div>
-          <div className="flex items-center gap-3" style={{ color: "var(--text-muted)" }}>
+      <footer className="border-t py-5" style={{ borderColor: "var(--line)" }}>
+        <div className="mx-auto flex max-w-[1160px] flex-wrap items-center justify-between gap-3 px-5 text-[12.5px] sm:px-8">
+          <span className="font-mono-label" style={{ color: "var(--muted)" }}>
+            仅保存在本机浏览器 · 不上传服务器
+          </span>
+          <div className="flex items-center gap-4" style={{ color: "var(--muted)" }}>
             <a
               href="https://vintlin.com/posts/agent-starter-prompt-templates/"
-              className="underline-offset-2 hover:underline"
+              className="ds-link text-[12.5px]"
             >
-              阅读配套博文
+              配套博文
             </a>
-            <span>·</span>
             <a
               href="https://github.com/VintLin/brief"
               target="_blank"
               rel="noopener noreferrer"
-              className="underline-offset-2 hover:underline"
+              className="ds-link text-[12.5px]"
             >
               GitHub
             </a>
@@ -244,9 +232,9 @@ export function App() {
       </footer>
 
       <MobileFloatingBar
+        scenarioLabel={activeTemplate.shortLabel}
         missingCount={generated.missingCount}
         copied={copied}
-        onJumpToPreview={handleJumpToPreview}
         onCopy={handleCopy}
       />
     </div>

@@ -2,6 +2,15 @@ export type ScenarioId = "web" | "desktop" | "cli-ts" | "cli-rust" | "general";
 
 export type ThemeMode = "light" | "dark";
 
+export type BlueprintRegion =
+  | "morphology"
+  | "identity"
+  | "context"
+  | "features"
+  | "guardrail"
+  | "shell"
+  | "acceptance";
+
 export interface DraftFields {
   projectName: string;
   summary: string;
@@ -22,33 +31,19 @@ export interface PresetFields {
   workingPrinciples: string;
 }
 
-export type PresetFieldKey = keyof PresetFields;
-
 export interface ScenarioTemplate {
   id: ScenarioId;
   shortLabel: string;
-  title: string;
-  subtitle: string;
-  stackBadge: string;
+  plainDesc: string;
   isCli: boolean;
   exampleDraft: DraftFields;
   defaultPreset: PresetFields;
-}
-
-export interface SkillPackItem {
-  id: string;
-  name: string;
-  summary: string;
-  url: string;
-  urlLabel: string;
 }
 
 export interface BriefState {
   scenarioId: ScenarioId;
   draft: DraftFields;
   dirtyFields: Partial<Record<DraftFieldKey, boolean>>;
-  customPresets: Partial<Record<ScenarioId, PresetFields>>;
-  selectedSkillIds: string[];
 }
 
 export interface GeneratedBriefResult {

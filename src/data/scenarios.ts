@@ -3,10 +3,8 @@ import type { ScenarioId, ScenarioTemplate } from "../types/brief";
 export const SCENARIOS: ScenarioTemplate[] = [
   {
     id: "web",
-    shortLabel: "网页端 · SPA / 控制台",
-    title: "情况 1：网页端 · 交互型 SPA / 本地控制台",
-    subtitle: "适合在浏览器里用的交互小工具、数据看板，或跑在本机的个人 Web 控制台。",
-    stackBadge: "Vite + React 19 + coss ui + Motion + Hono",
+    shortLabel: "网页应用",
+    plainDesc: "浏览器打开的网站 / 工具",
     isCli: false,
     exampleDraft: {
       projectName: "我的日常数据看板",
@@ -51,10 +49,8 @@ export const SCENARIOS: ScenarioTemplate[] = [
   },
   {
     id: "desktop",
-    shortLabel: "桌面端 · 跨平台应用",
-    title: "情况 2：桌面端 · 跨平台本地优先应用",
-    subtitle: "适合做成安装包、双击就能离线运行的桌面软件（Mac/Win/Linux），安装包小、启动快。",
-    stackBadge: "Tauri v2 + Rust + React 19 + coss ui",
+    shortLabel: "桌面软件",
+    plainDesc: "Mac / Windows 安装包，离线可用",
     isCli: false,
     exampleDraft: {
       projectName: "离线知识卡片工作台",
@@ -99,10 +95,8 @@ export const SCENARIOS: ScenarioTemplate[] = [
   },
   {
     id: "cli-ts",
-    shortLabel: "CLI 端 · TypeScript + TUI",
-    title: "情况 3：CLI 端 · TypeScript 命令行 + 交互式 TUI",
-    subtitle: "适合跨平台终端小工具、自动化批处理脚本，或带键盘上下选择界面的命令行工具。",
-    stackBadge: "TypeScript + Commander + Ink + esbuild + Vitest",
+    shortLabel: "命令行工具 · 交互式",
+    plainDesc: "终端运行，带方向键菜单",
     isCli: true,
     exampleDraft: {
       projectName: "配置同步助手 / 命令名：mytool",
@@ -143,10 +137,8 @@ export const SCENARIOS: ScenarioTemplate[] = [
   },
   {
     id: "cli-rust",
-    shortLabel: "CLI 端 · Rust / Agent-First",
-    title: "情况 4：CLI 端 · Rust 高性能 / Agent-First 命令行",
-    subtitle: "适合看重启动速度、单文件分发随处运行，或专门给 AI Agent 安全读写的命令行工具。",
-    stackBadge: "Rust + clap + serde + rusqlite",
+    shortLabel: "命令行工具 · 高性能单文件",
+    plainDesc: "终端运行，极速/适合 AI 调用",
     isCli: true,
     exampleDraft: {
       projectName: "本地索引检索工具 / 命令名：fastindex",
@@ -188,10 +180,8 @@ export const SCENARIOS: ScenarioTemplate[] = [
   },
   {
     id: "general",
-    shortLabel: "通用极简 · 不指定技术栈",
-    title: "情况 5：通用极简 · 不指定技术栈",
-    subtitle: "不提前绑定框架，让 AI 自动为你挑选最简单、最少依赖、零额外花钱的实现方案。",
-    stackBadge: "自动选型 · 最简零成本方案",
+    shortLabel: "还不确定",
+    plainDesc: "让 AI 选最简单、零成本的方案",
     isCli: false,
     exampleDraft: {
       projectName: "个人灵感与待办整理器",
