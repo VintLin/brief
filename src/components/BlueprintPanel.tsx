@@ -1,18 +1,16 @@
-import { useEffect, useRef, useState } from "react";
+import { useState } from "react";
 import { Check, Copy, Download, RotateCcw, Trash2 } from "lucide-react";
 import { getScenarioTemplate } from "../data/scenarios";
 import { TOTAL_DRAFT_FIELDS } from "../lib/brief";
-import {
-  getRegionMeta,
-  mountBlueprintFigure,
-  type BlueprintFigureController
-} from "../lib/hairline-scenarios";
+import { getRegionMeta } from "../lib/hairline-scenarios";
 import type { BlueprintRegion, ScenarioId } from "../types/brief";
+import { BlueprintFigure } from "./BlueprintFigure";
 
 interface BlueprintPanelProps {
   scenarioId: ScenarioId;
   activeRegion: BlueprintRegion | null;
   filledFeatures: number;
+  projectName: string;
   missingCount: number;
   copied: boolean;
   onSelectRegion: (region: BlueprintRegion) => void;
@@ -26,6 +24,7 @@ export function BlueprintPanel({
   scenarioId,
   activeRegion,
   filledFeatures,
+  projectName,
   missingCount,
   copied,
   onSelectRegion,
@@ -34,41 +33,7 @@ export function BlueprintPanel({
   onRestoreExamples,
   onClearDraft
 }: BlueprintPanelProps) {
-  const hostRef = useRef<HTMLDivElement | null>(null);
-  const controllerRef = useRef<BlueprintFigureController | null>(null);
   const [hoveredRegion, setHoveredRegion] = useState<BlueprintRegion | null>(null);
-
-  const onSelectRegionRef = useRef(onSelectRegion);
-  onSelectRegionRef.current = onSelectRegion;
-
-  useEffect(() => {
-    const host = hostRef.current;
-    if (!host) return;
-
-    const controller = mountBlueprintFigure(host, {
-      scenarioId,
-      activeRegion,
-      filledFeatures,
-      onHoverRegion: setHoveredRegion,
-      onSelectRegion: (region) => onSelectRegionRef.current(region)
-    });
-    controllerRef.current = controller;
-
-    return () => {
-      controller.destroy();
-      controllerRef.current = null;
-    };
-    // Mount once; updates flow through controller.update()
-    // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, []);
-
-  useEffect(() => {
-    controllerRef.current?.update({
-      scenarioId,
-      activeRegion,
-      filledFeatures
-    });
-  }, [scenarioId, activeRegion, filledFeatures]);
 
   const template = getScenarioTemplate(scenarioId);
   const effectiveRegion = hoveredRegion ?? activeRegion;
@@ -93,11 +58,18 @@ export function BlueprintPanel({
           </span>
         </div>
 
-        <div
-          ref={hostRef}
-          role="img"
-          aria-label={`${template.shortLabel}等轴测结构图，${regionMeta.hint}`}
-          className="mx-auto aspect-[420/308] w-full max-w-[460px] cursor-pointer select-none"
+        <BlueprintFigure
+          scenarioId={scenarioId}
+          activeRegion={effectiveRegion}
+          filledFeatures={filledFeatures}
+          projectName={projectName}
+          ariaLabel={`${template.shortLabel}正视结构蓝图，${regionMeta.hint}`}
+          onEnterRegion={(region) => setHoveredRegion(region)}
+          onLeaveRegion={(region) =>
+            setHoveredRegion((prev) => (prev === region ? null : prev))
+          }
+          onClearHover={() => setHoveredRegion(null)}
+          onSelectRegion={onSelectRegion}
         />
       </div>
 

@@ -1,4 +1,4 @@
-export type ScenarioId = "web" | "desktop" | "cli-ts" | "cli-rust" | "general";
+export type ScenarioId = "web" | "desktop" | "cli" | "general";
 
 export type ThemeMode = "light" | "dark";
 

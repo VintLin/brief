@@ -15,8 +15,8 @@
 ```text
 ├── src/
 │   ├── components/   # 极简顶栏、9 题业务表单、右侧结构图与操作区、移动端悬浮条
-│   ├── data/         # 5 大产品形态示例与内置工程预设
-│   ├── lib/          # 状态流转、提示词拼装、localStorage 读写、hairline 等轴测图形引擎
+│   ├── data/         # 4 大产品形态示例与内置工程预设
+│   ├── lib/          # 状态流转、提示词拼装、localStorage 读写、正视 hairline 蓝图辅助函数
 │   ├── types/        # TypeScript 领域类型定义
 │   ├── App.tsx       # 页面主状态编排
 │   └── index.css     # 与 vintlin.com 对齐的 design tokens 与浅/深色变量

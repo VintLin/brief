@@ -92,8 +92,8 @@ export const SCENARIOS: ScenarioTemplate[] = [
     }
   },
   {
-    id: "cli-ts",
-    shortLabel: "命令行 · 交互式",
+    id: "cli",
+    shortLabel: "命令行工具",
     isCli: true,
     exampleDraft: {
       projectName: "配置同步助手 / 命令名：mytool",
@@ -122,55 +122,14 @@ export const SCENARIOS: ScenarioTemplate[] = [
         "  - 命令解析：Commander.js（https://github.com/tj/commander.js）",
         "  - 交互式终端界面（按需）：Ink（https://github.com/vadimdemedes/ink）+ React 19（https://react.dev）",
         "- **测试**：Vitest（https://vitest.dev / https://github.com/vitest-dev/vitest）",
-        "- **Agent 友好约定**：核心命令支持 `--json` 机器可读输出与 `--dry-run` 预览，并附带一份 `SKILL.md` 说明如何调用。"
+        "- **Agent 友好约定**：核心命令支持 `--json` 机器可读输出与 `--dry-run` 预览，并附带一份 `SKILL.md` 说明如何调用。",
+        "- **备选方案（按需）**：如需单文件分发或极致启动速度，可改用 Rust + clap + serde。"
       ].join("\n"),
       workingPrinciples: [
         "1. **先不要写代码**。先检查本机 Node.js 版本（缺或版本低先给安装命令），再用 5–8 句大白话复述需求、列出子命令清单和分步计划，等我确认。",
         "2. 确认后按“核心逻辑 → 存储 → 命令行入口”分层实现，测试一律在临时目录跑，不污染我电脑的真实文件。",
         "3. 做完后跑通打包、单元测试和真实命令冒烟测试，按验收标准自检后再给我可直接复制试跑的命令。",
         "4. 在根目录创建 `AGENTS.md` 和 `README.md`，说明怎么安装、运行和测试。"
-      ].join("\n")
-    }
-  },
-  {
-    id: "cli-rust",
-    shortLabel: "命令行 · 高性能",
-    isCli: true,
-    exampleDraft: {
-      projectName: "本地索引检索工具 / 命令名：fastindex",
-      summary: "一个快速的本地文件/条目索引与检索命令行工具，我自己在终端能用，AI 也能安全调用它读写数据",
-      audience: "给我在 macOS / Windows 终端使用，同时作为本地 AI Agent 的安全命令行入口",
-      painPoint: "脚本工具启动慢、换台电脑还要配半天环境；而且 AI 自动操作数据时容易把数据写乱",
-      features: [
-        "查询类命令：`fastindex list` / `search <关键词>`，快速查询本地数据",
-        "写入类命令：`fastindex add` / `update`，安全新增或修改数据",
-        "自描述命令（建议保留）：`fastindex contract --json` 与 `fastindex skill`"
-      ],
-      nonGoals: "不要复杂全屏终端界面，不要网络同步，不要无确认的永久清空命令",
-      appearance: "普通模式下输出整齐的纯文本列表；加上 `--json` 后输出干净的 JSON，不夹杂多余的提示文字",
-      acceptance: "在终端依次运行“预览新增（--dry-run）→ 真正新增一条中文数据 → 搜索该中文关键词”，结果全部准确无报错"
-    },
-    defaultPreset: {
-      communicationStyle:
-        "我不太懂 Rust 语法和工程配置，请你作为系统工程师带我一步步做出来。全程用大白话沟通；本机缺 Rust 环境就先给安装命令；每完成一步给我一条能直接贴进终端跑的测试命令。",
-      dataStorage: [
-        "- 使用本地 SQLite 数据库或 JSON 文件存储（放到系统标准的用户数据目录，兼容 macOS / Windows / Linux）；",
-        "- 写入类命令默认支持 `--dry-run` 预览，并做好并发与重复执行保护。"
-      ].join("\n"),
-      techStack: [
-        "- **语言与核心库**：Rust（https://www.rust-lang.org）",
-        "  - 参数解析：clap（https://github.com/clap-rs/clap）",
-        "  - 序列化：serde + serde_json（https://serde.rs / https://github.com/serde-rs/serde）",
-        "  - 错误处理：thiserror（https://github.com/dtolnay/thiserror）",
-        "  - 本地存储（按需）：rusqlite（https://github.com/rusqlite/rusqlite）",
-        "  - 异步运行时（按需）：Tokio（https://tokio.rs / https://github.com/tokio-rs/tokio）",
-        "- **Agent 友好约定**：核心查询支持 `--json` 输出与结果裁剪（如 `--limit`），不同错误返回清晰退出码，处理中文时保证 UTF-8 字符安全。"
-      ].join("\n"),
-      workingPrinciples: [
-        "1. **先不要写代码**。先检查本机有没有装 `rustc` 和 `cargo`（没装先给官方 `rustup` 安装命令），再用 5–8 句大白话复述需求、列出命令树和分步计划，等我确认。",
-        "2. 确认后把核心逻辑与命令行入口分开写，测试一律使用临时目录，不污染本机真实数据。",
-        "3. 做完后跑通 `cargo fmt --check`、`cargo clippy`、`cargo test` 与真实命令冒烟测试，按验收标准自检后再给我可直接复制试跑的示例命令。",
-        "4. 在根目录创建 `AGENTS.md`、`README.md` 和 `skills/<cli>/SKILL.md`。"
       ].join("\n")
     }
   },
@@ -215,9 +174,8 @@ export const SCENARIOS: ScenarioTemplate[] = [
 export const SCENARIO_MAP: Record<ScenarioId, ScenarioTemplate> = {
   web: SCENARIOS[0],
   desktop: SCENARIOS[1],
-  "cli-ts": SCENARIOS[2],
-  "cli-rust": SCENARIOS[3],
-  general: SCENARIOS[4]
+  cli: SCENARIOS[2],
+  general: SCENARIOS[3]
 };
 
 export function getScenarioTemplate(id: ScenarioId): ScenarioTemplate {

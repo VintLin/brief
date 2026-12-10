@@ -7,6 +7,16 @@ export const THEME_STORAGE_KEY = "brief:theme";
 
 const VALID_SCENARIO_IDS = new Set<string>(Object.keys(SCENARIO_MAP));
 
+function normalizeScenarioId(raw: unknown): ScenarioId {
+  if (raw === "cli-ts" || raw === "cli-rust") {
+    return "cli";
+  }
+  if (typeof raw === "string" && VALID_SCENARIO_IDS.has(raw)) {
+    return raw as ScenarioId;
+  }
+  return "web";
+}
+
 function isRecord(value: unknown): value is Record<string, unknown> {
   return typeof value === "object" && value !== null && !Array.isArray(value);
 }
@@ -22,10 +32,7 @@ export function loadBriefState(): BriefState {
     const parsed: unknown = JSON.parse(raw);
     if (!isRecord(parsed)) return createInitialState();
 
-    const scenarioId: ScenarioId =
-      typeof parsed.scenarioId === "string" && VALID_SCENARIO_IDS.has(parsed.scenarioId)
-        ? (parsed.scenarioId as ScenarioId)
-        : "web";
+    const scenarioId = normalizeScenarioId(parsed.scenarioId);
 
     const base = createInitialState(scenarioId);
     const rawDraft = isRecord(parsed.draft) ? parsed.draft : {};

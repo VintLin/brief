@@ -43,14 +43,6 @@
   --line: rgba(9, 9, 11, 0.09);
   --line-strong: rgba(9, 9, 11, 0.17);
 
-  /* @lucasmarkes/hairline tokens (Light) */
-  --hairline-plate: #ffffff;
-  --hairline-hi: #232327;
-  --hairline-edge: #a4a4ac;
-  --hairline-mid: #c3c3c9;
-  --hairline-lo: #e0e0e4;
-  --hairline-stroke: 0.9;
-
   --radius-sm: 0.375rem;
   --radius-md: 0.625rem;
   --radius-lg: 0.875rem;
@@ -72,14 +64,6 @@ html.dark,
 
   --line: rgba(255, 255, 255, 0.09);
   --line-strong: rgba(255, 255, 255, 0.18);
-
-  /* @lucasmarkes/hairline tokens (Dark) */
-  --hairline-plate: #111113;
-  --hairline-hi: #d0d6e0;
-  --hairline-edge: #5b5d64;
-  --hairline-mid: #3e3e44;
-  --hairline-lo: #29292d;
-  --hairline-stroke: 0.9;
 
   color-scheme: dark;
 }

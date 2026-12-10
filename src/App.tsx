@@ -186,6 +186,7 @@ export function App() {
             scenarioId={state.scenarioId}
             activeRegion={focusedRegion}
             filledFeatures={filledFeatures}
+            projectName={state.draft.projectName}
             missingCount={generated.missingCount}
             copied={copied}
             onSelectRegion={handleSelectBlueprintRegion}

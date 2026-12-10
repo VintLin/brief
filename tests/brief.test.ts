@@ -13,7 +13,10 @@ import {
   updateDraftField,
   updateFeatureItem
 } from "../src/lib/brief";
-import { getRegionMeta } from "../src/lib/hairline-scenarios";
+import {
+  formatBlueprintPreview,
+  getRegionMeta
+} from "../src/lib/hairline-scenarios";
 import {
   BRIEF_STORAGE_KEY,
   loadBriefState,
@@ -21,19 +24,17 @@ import {
 } from "../src/lib/storage";
 
 describe("Product types and built-in engineering presets", () => {
-  it("provides all 5 plain-language product types", () => {
+  it("provides all 4 plain-language product types", () => {
     expect(SCENARIOS.map((s) => s.id)).toEqual([
       "web",
       "desktop",
-      "cli-ts",
-      "cli-rust",
+      "cli",
       "general"
     ]);
     expect(SCENARIOS.map((s) => s.shortLabel)).toEqual([
       "网页应用",
       "桌面软件",
-      "命令行 · 交互式",
-      "命令行 · 高性能",
+      "命令行工具",
       "还不确定"
     ]);
   });
@@ -53,13 +54,11 @@ describe("Product types and built-in engineering presets", () => {
     expect(desktopMd).toContain("rusqlite");
     expect(desktopMd).toContain("Keychain");
 
-    const cliTsMd = generateBrief(createInitialState("cli-ts")).markdown;
-    expect(cliTsMd).toContain("Commander.js");
-    expect(cliTsMd).toContain("https://github.com/vadimdemedes/ink");
-
-    const cliRustMd = generateBrief(createInitialState("cli-rust")).markdown;
-    expect(cliRustMd).toContain("https://github.com/clap-rs/clap");
-    expect(cliRustMd).toContain("cargo clippy");
+    const cliMd = generateBrief(createInitialState("cli")).markdown;
+    expect(cliMd).toContain("Commander.js");
+    expect(cliMd).toContain("https://github.com/vadimdemedes/ink");
+    expect(cliMd).toContain("Vitest");
+    expect(cliMd).toContain("如需单文件分发或极致启动速度，可改用 Rust + clap + serde");
 
     const generalMd = generateBrief(createInitialState("general")).markdown;
     expect(generalMd).toContain("不指定固定框架");
@@ -115,7 +114,7 @@ describe("Clear draft, placeholders, and restore examples", () => {
 
   it("keeps cleared fields blank across scenario switch until restoreExamples is called", () => {
     let state = clearDraft(createInitialState("web"));
-    state = switchScenario(state, "cli-ts");
+    state = switchScenario(state, "cli");
 
     const clearedCli = generateBrief(state);
     expect(clearedCli.missingCount).toBe(8);
@@ -125,7 +124,7 @@ describe("Clear draft, placeholders, and restore examples", () => {
     const restoredResult = generateBrief(restored);
     expect(restoredResult.missingCount).toBe(0);
     expect(restored.draft.projectName).toBe(
-      getScenarioTemplate("cli-ts").exampleDraft.projectName
+      getScenarioTemplate("cli").exampleDraft.projectName
     );
   });
 });
@@ -152,29 +151,40 @@ describe("Feature list bounds and blueprint region metadata", () => {
     expect(state.draft.features).toHaveLength(2);
   });
 
-  it("maps form regions to concise blueprint labels", () => {
+  it("maps form regions to concise blueprint labels and previews project names", () => {
     expect(getRegionMeta("identity", "web", 3).tag).toBe("顶栏与定位");
     expect(getRegionMeta("features", "web", 2).tag).toBe("核心功能 · 2/3");
     expect(getRegionMeta("guardrail", "desktop", 3).tag).toBe("范围边界");
-    expect(getRegionMeta("shell", "cli-ts", 3).tag).toBe("视觉壳层");
-    expect(getRegionMeta("acceptance", "cli-rust", 3).tag).toBe("验收闭环");
-    expect(getRegionMeta(null, "general", 1).tag).toBe("极简原型");
+    expect(getRegionMeta("shell", "cli", 3).tag).toBe("视觉壳层");
+    expect(getRegionMeta("acceptance", "cli", 3).tag).toBe("验收闭环");
+    expect(getRegionMeta(null, "general", 1).tag).toBe("还不确定");
+    expect(getRegionMeta(null, "cli", 3).tag).toBe("命令行工具");
+
+    expect(formatBlueprintPreview("配置同步助手 / 命令名：mytool", "cli")).toEqual({
+      title: "配置同步助手",
+      command: "mytool"
+    });
+    expect(formatBlueprintPreview("", "web")).toEqual({
+      title: "web-app",
+      command: "mytool"
+    });
   });
 });
 
 describe("Filename generation and localStorage persistence", () => {
   it("builds predictable download filenames", () => {
     expect(buildDownloadFilename("My Project", "web")).toBe("my-project-brief.md");
-    expect(buildDownloadFilename("配置同步助手 / 命令名：mytool", "cli-ts")).toBe(
+    expect(buildDownloadFilename("配置同步助手 / 命令名：mytool", "cli")).toBe(
       "mytool-brief.md"
     );
     expect(buildDownloadFilename("我的日常数据看板", "web")).toBe(
       "我的日常数据看板-brief.md"
     );
     expect(buildDownloadFilename("   ", "desktop")).toBe("desktop-brief.md");
+    expect(buildDownloadFilename("   ", "cli")).toBe("cli-brief.md");
   });
 
-  it("persists and safely restores state from localStorage (ignoring legacy fields)", () => {
+  it("persists state and migrates legacy cli-ts / cli-rust caches to cli without losing draft", () => {
     const store = new Map<string, string>();
     const originalWindow = globalThis.window;
 
@@ -191,14 +201,50 @@ describe("Filename generation and localStorage persistence", () => {
     });
 
     try {
-      let state = createInitialState("cli-rust");
-      state = updateDraftField(state, "projectName", "fastindex");
+      let state = createInitialState("cli");
+      state = updateDraftField(state, "projectName", "mytool");
 
       saveBriefState(state);
       const loaded = loadBriefState();
-      expect(loaded.scenarioId).toBe("cli-rust");
-      expect(loaded.draft.projectName).toBe("fastindex");
+      expect(loaded.scenarioId).toBe("cli");
+      expect(loaded.draft.projectName).toBe("mytool");
       expect(loaded.dirtyFields.projectName).toBe(true);
+
+      // Migrate legacy cli-ts cache smoothly without losing user draft
+      store.set(
+        BRIEF_STORAGE_KEY,
+        JSON.stringify({
+          scenarioId: "cli-ts",
+          draft: {
+            projectName: "配置同步助手 / 命令名：syncer",
+            summary: "旧缓存命令行项目"
+          },
+          dirtyFields: { projectName: true, summary: true }
+        })
+      );
+      const migratedCliTs = loadBriefState();
+      expect(migratedCliTs.scenarioId).toBe("cli");
+      expect(migratedCliTs.draft.projectName).toBe("配置同步助手 / 命令名：syncer");
+      expect(migratedCliTs.draft.summary).toBe("旧缓存命令行项目");
+      expect(migratedCliTs.dirtyFields.projectName).toBe(true);
+
+      // Migrate legacy cli-rust cache smoothly without losing user draft
+      store.set(
+        BRIEF_STORAGE_KEY,
+        JSON.stringify({
+          scenarioId: "cli-rust",
+          draft: {
+            projectName: "fastindex",
+            features: ["search", "add"]
+          },
+          dirtyFields: { projectName: true, features: true }
+        })
+      );
+      const migratedCliRust = loadBriefState();
+      expect(migratedCliRust.scenarioId).toBe("cli");
+      expect(migratedCliRust.draft.projectName).toBe("fastindex");
+      expect(migratedCliRust.draft.features).toEqual(["search", "add"]);
+      expect(migratedCliRust.dirtyFields.features).toBe(true);
 
       // Legacy v1 payloads with customPresets / selectedSkillIds still parse cleanly
       store.set(
