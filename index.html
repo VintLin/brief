@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Brief — AI 需求说明书生成器</title>
+    <meta
+      name="description"
+      content="把你的大白话想法整理成 Claude Code、Codex、Cursor 一读就懂的结构化需求说明书，内置网页端、桌面端与 CLI 四大工程预设。"
+    />
+    <link rel="icon" type="image/svg+xml" href="./favicon.svg" />
+    <script>
+      (() => {
+        try {
+          const saved = localStorage.getItem("brief:theme");
+          const prefersDark =
+            window.matchMedia &&
+            window.matchMedia("(prefers-color-scheme: dark)").matches;
+          const theme =
+            saved === "dark" || saved === "light"
+              ? saved
+              : prefersDark
+                ? "dark"
+                : "light";
+          document.documentElement.dataset.theme = theme;
+          document.documentElement.classList.toggle("dark", theme === "dark");
+        } catch {
+          document.documentElement.dataset.theme = "light";
+        }
+      })();
+    </script>
+    <script type="module" crossorigin src="/brief/assets/index-B3sMYf3R.js"></script>
+    <link rel="stylesheet" crossorigin href="/brief/assets/index-uOTcrLWX.css">
+  </head>
+  <body>
+    <div id="root"></div>
+  </body>
+</html>
