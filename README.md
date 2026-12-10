@@ -3,7 +3,7 @@
 </p>
 
 <p align="center">
-  <img src="./assets/readme/hero.svg" width="100%" alt="Brief: static local-first AI prompt and spec generator for coding agents">
+  <img src="./assets/readme/hero.svg" width="100%" alt="Brief: single-card plain-language form, four front-elevation hairline blueprints, and one-click structured prompt export">
 </p>
 
 <p align="center">
@@ -13,48 +13,48 @@
   <img src="https://img.shields.io/badge/Tailwind_CSS-v4-06B6D4?style=flat-square" alt="Tailwind CSS v4">
 </p>
 
-Turn plain-language product ideas into structured requirement prompts that Claude Code, Codex, and Cursor can act on right away.
-
-Try it live at **[vintlin.com/brief](https://vintlin.com/brief/)** (companion post: [AI Starter Prompt Templates](https://vintlin.com/posts/agent-starter-prompt-templates/)).
+**Brief** turns plain-language product ideas into structured requirement prompts that Claude Code, Codex, and Cursor can act on right away. Try it live at **[vintlin.com/brief](https://vintlin.com/brief/)** (companion post: [AI Starter Prompt Templates](https://vintlin.com/posts/agent-starter-prompt-templates/)).
 
 ## Showcase
 
 <p align="center">
-  <img src="./assets/readme/preview.png" width="100%" alt="Brief web app showing the 9-question plain-language form alongside the interactive hairline blueprint and prompt export actions">
+  <a href="https://vintlin.com/brief/">
+    <img src="./assets/readme/preview.png" width="100%" alt="Brief web app showing the single-card 9-question form alongside the interactive front-elevation hairline blueprint and prompt export actions">
+  </a>
 </p>
 
 ## Features
 
-- **9-Question Plain-Language Form**: Start by choosing a product shape (web app, desktop app, CLI tool, or undecided), then fill in 8 focused prompts covering goals, pain points, up to 3 core features, boundaries, and acceptance criteria.
-- **Built-In Engineering Defaults**: Communication style, local data storage, recommended stack and UI links, and working conventions are automatically assembled into the generated prompt based on product type—keeping technical clutter out of the form.
-- **Interactive Hairline Blueprint**: The live front-elevation 1px schematic (browser window, 3-pane desktop app, terminal, or dashed sketch) highlights the matching region as you focus or hover fields, and lets you click any region to jump back to its input.
-- **Smart Preset Switching & Local-Only Drafts**: Switching product types preserves your edited business fields while refreshing untouched examples. Drafts stay strictly in your browser's `localStorage`, with one-click copy and `.md` download.
+- **4 Product Shapes**: Start by picking Web App, Desktop App, CLI Tool, or Undecided—switching shapes keeps any fields you edited while refreshing untouched examples.
+- **Single-Card 9-Question Form**: Answer 8 focused plain-language prompts (name, summary, audience, pain point, up to 3 core features, non-goals, look & feel, and acceptance criteria) inside one clean card.
+- **Built-In Engineering Presets**: Communication style, local storage rules, recommended tech stacks with official links, and working conventions are automatically assembled into the prompt based on product shape.
+- **Interactive Front-View Hairline Blueprint**: The live 1px schematic (browser window, 3-pane desktop app with offline dock, terminal, or dashed sketch) highlights the active section on focus or hover and jumps back to its field on click.
+- **Strictly Local & One-Click Export**: Drafts stay in your browser's `localStorage` with zero external uploads—copy the complete Markdown prompt in one click or download it as a `.md` file.
 
 ## Quick Start
+
+Install dependencies and start the local Vite dev server:
 
 ```bash
 npm install
 npm run dev
 ```
 
-Verify types, tests, and production bundle:
+Run type checks, unit tests, production build, or deploy to GitHub Pages (`gh-pages` branch):
 
 ```bash
 npm run check
 npm test
 npm run build
-```
-
-Deploy to GitHub Pages (`gh-pages` branch):
-
-```bash
 npm run deploy:pages
 ```
 
 ## Architecture & Docs
 
+Brief is a static React + Vite app deployed to `https://vintlin.com/brief/` via GitHub Pages. All draft editing and Markdown assembly run strictly client-side.
+
 - **Stack**: React 19, TypeScript 5.8, Vite 6, Tailwind CSS v4, Vitest, and `lucide-react`.
-- **Privacy & Hosting Boundary**: Pure static client with zero external draft uploads; configured with `base: "/brief/"` for GitHub Pages subpath hosting.
+- **Privacy & Hosting Boundary**: Zero external draft uploads; `vite.config.ts` sets `base: "/brief/"` for GitHub Pages subpath hosting.
 - **Documentation**: [`AGENTS.md`](./AGENTS.md) · [`GLOSSARY.md`](./GLOSSARY.md) · [`docs/adr/0001-static-client-and-gh-pages-subpath.md`](./docs/adr/0001-static-client-and-gh-pages-subpath.md).
 
 ## Star History
@@ -69,4 +69,4 @@ npm run deploy:pages
 
 ## License
 
-Private repository — all rights reserved unless a license file is added upon public release.
+Public repository — see repository settings and source notices for usage terms.

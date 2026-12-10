@@ -1,6 +1,6 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 340" width="960" height="340" role="img" aria-labelledby="svg-title svg-desc">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 360" width="960" height="360" role="img" aria-labelledby="svg-title svg-desc">
   <title id="svg-title">Brief: AI Prompt &amp; Spec Generator for Coding Agents</title>
-  <desc id="svg-desc">Turn plain-language product ideas into structured prompts that Claude Code, Codex, and Cursor understand immediately.</desc>
+  <desc id="svg-desc">Single-card plain-language form, four front-elevation hairline blueprints (Web, Desktop, CLI, Idea), and one-click structured prompt copy or .md export.</desc>
   <defs>
     <pattern id="dot-grid" width="20" height="20" patternUnits="userSpaceOnUse">
       <circle cx="1" cy="1" r="0.85" fill="var(--grid-dot)" />
@@ -108,47 +108,174 @@
     .hl-hi-line { fill: none; stroke: var(--hl-hi); stroke-width: 0.9; stroke-linejoin: round; stroke-linecap: round; vector-effect: non-scaling-stroke; }
     .hl-lo-line { fill: none; stroke: var(--hl-lo); stroke-width: 0.9; stroke-linejoin: round; stroke-linecap: round; vector-effect: non-scaling-stroke; }
   </style>
-  <rect x="0.5" y="0.5" width="959" height="339" rx="14" fill="var(--canvas)" stroke="var(--canvas-border)" stroke-width="1" />
-  <rect x="1" y="1" width="958" height="338" rx="13.5" fill="url(#dot-grid)" />
+
+  <!-- Explicit opaque canvas & dot grid -->
+  <rect x="0.5" y="0.5" width="959" height="359" rx="14" fill="var(--canvas)" stroke="var(--canvas-border)" stroke-width="1" />
+  <rect x="1" y="1" width="958" height="358" rx="13.5" fill="url(#dot-grid)" />
+
+  <!-- Left column: identity, value proposition, feature chips, live URL -->
   <g>
-    <rect x="48" y="48" width="232" height="26" rx="13" fill="var(--blue-fill)" stroke="none" />
-    <text x="164" y="65" text-anchor="middle" class="t-mono-tag c-blue">STATIC WEB APP · LOCAL-FIRST</text>
+    <rect x="44" y="44" width="236" height="26" rx="13" fill="var(--blue-fill)" stroke="none" />
+    <text x="162" y="61" text-anchor="middle" class="t-mono-tag c-blue">LOCAL-FIRST · STATIC WEB APP</text>
 
-    <text x="48" y="114" class="t-display">Brief</text>
-    <text x="48" y="144" class="t-body">Turn plain-language ideas into structured Coding Agent prompts.</text>
+    <text x="44" y="108" class="t-display">Brief</text>
+    <text x="44" y="138" class="t-body">Turn plain-language ideas into structured</text>
+    <text x="44" y="158" class="t-body">prompts ready for Coding Agents.</text>
 
-    <rect x="48" y="176" width="124" height="30" rx="15" fill="var(--blue-fill)" stroke="none" />
-    <text x="110" y="195" text-anchor="middle" class="t-tag c-blue">9-Question Form</text>
-    <rect x="182" y="176" width="112" height="30" rx="15" fill="var(--emerald-fill)" stroke="none" />
-    <text x="238" y="195" text-anchor="middle" class="t-tag c-emerald">Live Blueprint</text>
-    <rect x="304" y="176" width="96" height="30" rx="15" fill="var(--amber-fill)" stroke="none" />
-    <text x="352" y="195" text-anchor="middle" class="t-tag c-amber">Local-Only</text>
+    <rect x="44" y="188" width="124" height="30" rx="15" fill="var(--blue-fill)" stroke="none" />
+    <text x="106" y="207" text-anchor="middle" class="t-tag c-blue">9-Question Form</text>
+    <rect x="178" y="188" width="122" height="30" rx="15" fill="var(--emerald-fill)" stroke="none" />
+    <text x="239" y="207" text-anchor="middle" class="t-tag c-emerald">4 Hairline Views</text>
+    <rect x="310" y="188" width="114" height="30" rx="15" fill="var(--amber-fill)" stroke="none" />
+    <text x="367" y="207" text-anchor="middle" class="t-tag c-amber">1-Click Copy</text>
 
-    <g transform="translate(48, 238)">
-      <rect x="0" y="0" width="416" height="44" rx="12" class="card" />
+    <g transform="translate(44, 256)">
+      <rect x="0" y="0" width="380" height="44" rx="12" class="card" />
       <text x="20" y="27" class="t-mono">LIVE</text>
-      <text x="64" y="27" class="t-mono-ink">https://vintlin.com/brief/</text>
+      <text x="66" y="27" class="t-mono-ink">https://vintlin.com/brief/</text>
     </g>
   </g>
 
-  <g transform="translate(488, 28)">
-    <rect x="0" y="0" width="428" height="284" rx="14" class="card" />
-    <g data-hairline-component="window">
-      <path d="M88.79 151.32L89.62 149.17L91.75 147.25L164.15 100.92L167.35 99.42L171.32 98.5L175.67 98.23L179.97 98.65L183.8 99.71L333.84 158.32L336.83 159.92L338.68 161.91L339.21 164.08L339.21 171.36L338.38 173.51L336.25 175.42L263.85 221.76L260.65 223.25L256.68 224.18L252.33 224.44L248.03 224.02L244.2 222.96L94.16 164.35L91.17 162.75L89.32 160.77L88.79 158.59Z" class="hl-sil" />
-      <path d="M339.21 164.08L338.38 166.23L336.25 168.15L263.85 214.48L260.65 215.98L256.68 216.9L252.33 217.17L248.03 216.75L244.2 215.69L94.16 157.08L91.17 155.48L89.32 153.49" class="hl-crease" />
-      <path d="M159.46 106.19L327.15 171.7" class="hl-lo-line" />
-      <circle cx="180.46" cy="106.4" r="1.8" fill="var(--hl-edge)" />
-      <circle cx="191.49" cy="110.71" r="1.8" fill="var(--hl-edge)" />
-      <circle cx="202.52" cy="115.02" r="1.8" fill="var(--hl-edge)" />
-      <path d="M102.25 141.23L102.75 139.94L104.02 138.79L154.01 106.8L155.94 105.9L158.32 105.35L160.93 105.19L163.51 105.44L165.8 106.08L205.52 121.59L207.31 122.55L208.42 123.74L208.74 125.05L208.74 129.9L208.24 131.19L206.97 132.34L156.98 164.33L155.05 165.23L152.67 165.78L150.06 165.94L147.48 165.69L145.19 165.05L105.47 149.54L103.68 148.58L102.57 147.39L102.25 146.08Z" class="hl-sil" />
-      <path d="M208.74 125.05L208.24 126.34L206.97 127.49L156.98 159.48L155.05 160.38L152.67 160.93L150.06 161.09L147.48 160.84L145.19 160.2L105.47 144.69L103.68 143.73L102.57 142.54" class="hl-crease" />
-      <path d="M195.54 141.41L196.04 140.12L197.31 138.97L218 125.73L219.92 124.84L222.3 124.28L224.91 124.12L227.49 124.37L229.79 125.01L307.02 155.18L308.81 156.14L309.92 157.33L310.24 158.63L310.24 164.7L309.74 165.99L308.46 167.14L287.78 180.37L285.86 181.27L283.47 181.83L280.86 181.99L278.29 181.73L275.99 181.1L198.76 150.93L196.97 149.97L195.86 148.78L195.54 147.47Z" class="hl-hi-plate" />
-      <path d="M287.78 174.31L285.86 175.21L283.47 175.76L280.86 175.92L278.29 175.67L275.99 175.04L198.76 144.87L196.97 143.91L195.86 142.72L195.54 141.41L196.04 140.12L197.31 138.97L218 125.73L219.92 124.84L222.3 124.28L224.91 124.12L227.49 124.37L229.79 125.01L307.02 155.18L308.81 156.14L309.92 157.33L310.24 158.63L309.74 159.92L308.46 161.07Z" fill="var(--blue-fill)" stroke="none" />
-      <path d="M310.24 158.63L309.74 159.92L308.46 161.07L287.78 174.31L285.86 175.21L283.47 175.76L280.86 175.92L278.29 175.67L275.99 175.04L198.76 144.87L196.97 143.91L195.86 142.72" class="hl-edge-line" />
-      <path d="M166.23 166.23L166.73 164.94L168.01 163.79L180.08 156.07L182 155.17L184.38 154.62L186.99 154.46L189.57 154.71L191.87 155.34L269.09 185.51L270.88 186.47L271.99 187.66L272.31 188.97L272.31 193.82L271.81 195.11L270.54 196.26L258.47 203.98L256.55 204.87L254.17 205.43L251.56 205.59L248.98 205.34L246.68 204.7L169.46 174.53L167.66 173.57L166.55 172.38L166.23 171.08Z" class="hl-sil" />
-      <path d="M272.31 188.97L271.81 190.26L270.54 191.41L258.47 199.13L256.55 200.02L254.17 200.58L251.56 200.74L248.98 200.49L246.68 199.85L169.46 169.68L167.66 168.72L166.55 167.53" class="hl-crease" />
+  <!-- Right column: Single-Card Form -> 4 Front-View Hairline Blueprints -> One-Click Copy Prompt -->
+  <g transform="translate(468, 28)">
+    <rect x="0" y="0" width="448" height="304" rx="14" class="card" />
+
+    <!-- 1. Left: Single-Card Minimal 9-Question Form -->
+    <g>
+      <rect x="18" y="18" width="136" height="224" rx="10" class="card" />
+      <text x="30" y="39" class="t-mono-tag">01–09 FORM</text>
+
+      <!-- Morphology 4-option pills (01) -->
+      <rect x="30" y="48" width="25" height="12" rx="3" fill="var(--blue-fill)" stroke="none" />
+      <rect x="59" y="48" width="25" height="12" rx="3" fill="var(--surface-subtle)" stroke="none" />
+      <rect x="88" y="48" width="25" height="12" rx="3" fill="var(--surface-subtle)" stroke="none" />
+      <rect x="117" y="48" width="25" height="12" rx="3" fill="var(--surface-subtle)" stroke="none" />
+
+      <line x1="18" y1="70" x2="154" y2="70" stroke="var(--border)" stroke-width="1" />
+
+      <!-- Row 02: Identity -->
+      <text x="30" y="92" class="t-mono-tag">02</text>
+      <rect x="52" y="79" width="90" height="18" rx="4" fill="var(--surface-subtle)" stroke="none" />
+      <line x1="59" y1="88" x2="118" y2="88" class="hl-hi" />
+
+      <line x1="18" y1="106" x2="154" y2="106" stroke="var(--border)" stroke-width="1" />
+
+      <!-- Row 04: Audience & Pain Point -->
+      <text x="30" y="128" class="t-mono-tag">04</text>
+      <rect x="52" y="115" width="90" height="18" rx="4" fill="var(--surface-subtle)" stroke="none" />
+      <line x1="59" y1="124" x2="128" y2="124" class="hl-edge" />
+
+      <line x1="18" y1="142" x2="154" y2="142" stroke="var(--border)" stroke-width="1" />
+
+      <!-- Row 06: Core Features (up to 3) -->
+      <text x="30" y="164" class="t-mono-tag">06</text>
+      <rect x="52" y="151" width="90" height="24" rx="4" fill="var(--surface-subtle)" stroke="none" />
+      <line x1="59" y1="159" x2="132" y2="159" class="hl-edge" />
+      <line x1="59" y1="167" x2="112" y2="167" class="hl-mid" />
+
+      <line x1="18" y1="184" x2="154" y2="184" stroke="var(--border)" stroke-width="1" />
+
+      <!-- Row 09: Acceptance -->
+      <text x="30" y="206" class="t-mono-tag">09</text>
+      <rect x="52" y="193" width="90" height="18" rx="4" fill="var(--surface-subtle)" stroke="none" />
+      <line x1="59" y1="202" x2="124" y2="202" class="hl-edge" />
+
+      <!-- Auto-preset footer pill inside card -->
+      <text x="30" y="230" class="t-mono-tag c-emerald">+ PRESET</text>
     </g>
-    <text x="20" y="266" class="t-mono-tag">WEB · DESKTOP · CLI</text>
-    <text x="408" y="266" text-anchor="end" class="t-mono-tag">REACT 19 + VITE</text>
+
+    <!-- Connector: Form -> 4 Hairline Blueprints -->
+    <line x1="154" y1="101" x2="177" y2="101" class="conn" marker-end="url(#arrow-neutral)" />
+
+    <!-- 2. Top-Right: 4 Front-Elevation Hairline Blueprints (2x2 grid) -->
+    <!-- 2a. Web App (highlighted active morphology) -->
+    <g transform="translate(182, 18)">
+      <rect x="0" y="0" width="119" height="78" rx="8" fill="var(--blue-fill)" stroke="none" />
+      <!-- Browser front-elevation wireframe -->
+      <rect x="14" y="10" width="91" height="44" rx="4" class="hl-hi-plate" />
+      <line x1="14" y1="19" x2="105" y2="19" class="hl-edge" />
+      <circle cx="20" cy="14.5" r="1" fill="var(--hl-edge)" />
+      <circle cx="24.5" cy="14.5" r="1" fill="var(--hl-edge)" />
+      <circle cx="29" cy="14.5" r="1" fill="var(--hl-edge)" />
+      <rect x="40" y="12.5" width="38" height="4" rx="2" fill="none" stroke="var(--hl-edge)" stroke-width="0.8" />
+      <!-- Sidebar + 3 feature cards -->
+      <rect x="18" y="23" width="15" height="27" rx="2" fill="none" stroke="var(--hl-mid)" stroke-width="0.85" />
+      <rect x="37" y="23" width="19" height="27" rx="2" fill="none" stroke="var(--hl-hi)" stroke-width="0.9" />
+      <rect x="59" y="23" width="19" height="27" rx="2" fill="none" stroke="var(--hl-hi)" stroke-width="0.9" />
+      <rect x="81" y="23" width="19" height="27" rx="2" fill="none" stroke="var(--hl-edge)" stroke-width="0.85" />
+      <text x="14" y="69" class="t-mono-tag c-blue">WEB</text>
+    </g>
+
+    <!-- 2b. Desktop App (3-pane + local DB) -->
+    <g transform="translate(311, 18)">
+      <rect x="0" y="0" width="119" height="78" rx="8" class="card-subtle" />
+      <rect x="14" y="10" width="91" height="41" rx="4" class="hl-plate" />
+      <line x1="14" y1="18" x2="105" y2="18" class="hl-edge" />
+      <circle cx="20" cy="14" r="1" fill="var(--hl-edge)" />
+      <circle cx="24.5" cy="14" r="1" fill="var(--hl-edge)" />
+      <circle cx="29" cy="14" r="1" fill="var(--hl-edge)" />
+      <!-- 3-pane vertical splits -->
+      <line x1="33" y1="18" x2="33" y2="51" class="hl-mid" />
+      <line x1="60" y1="18" x2="60" y2="51" class="hl-mid" />
+      <!-- Middle 3 list items & right detail lines -->
+      <line x1="38" y1="25" x2="55" y2="25" class="hl-edge" />
+      <line x1="38" y1="34" x2="55" y2="34" class="hl-edge" />
+      <line x1="38" y1="43" x2="55" y2="43" class="hl-mid" />
+      <line x1="66" y1="25" x2="96" y2="25" class="hl-hi" />
+      <line x1="66" y1="33" x2="98" y2="33" class="hl-mid" />
+      <line x1="66" y1="41" x2="88" y2="41" class="hl-mid" />
+      <!-- Bottom offline storage dock -->
+      <path d="M40 51 V55 H79 V51" fill="none" stroke="var(--hl-edge)" stroke-width="0.85" />
+      <text x="14" y="69" class="t-mono-tag">DESKTOP</text>
+    </g>
+
+    <!-- 2c. CLI Tool -->
+    <g transform="translate(182, 106)">
+      <rect x="0" y="0" width="119" height="78" rx="8" class="card-subtle" />
+      <rect x="14" y="10" width="91" height="44" rx="4" class="hl-plate" />
+      <line x1="14" y1="19" x2="105" y2="19" class="hl-edge" />
+      <path d="M20 12.8 L22.5 14.5 L20 16.2 M24 16.2 H27" class="hl-hi" />
+      <!-- Prompt & 3 subcommand output rows -->
+      <line x1="20" y1="25" x2="56" y2="25" class="hl-hi" />
+      <line x1="20" y1="33" x2="96" y2="33" class="hl-edge" />
+      <line x1="20" y1="40" x2="86" y2="40" class="hl-mid" />
+      <line x1="20" y1="47" x2="92" y2="47" class="hl-mid" />
+      <text x="14" y="69" class="t-mono-tag">CLI</text>
+    </g>
+
+    <!-- 2d. Idea / Undecided (dashed sketch) -->
+    <g transform="translate(311, 106)">
+      <rect x="0" y="0" width="119" height="78" rx="8" class="card-subtle" />
+      <rect x="14" y="10" width="91" height="44" rx="4" fill="var(--hl-plate)" stroke="var(--hl-edge)" stroke-width="0.9" stroke-dasharray="3 2.5" />
+      <rect x="36" y="15" width="47" height="6" rx="2" fill="none" stroke="var(--hl-mid)" stroke-width="0.85" stroke-dasharray="2.5 2" />
+      <!-- 3 geometric feature blocks: circle, square, diamond -->
+      <rect x="22" y="26" width="21" height="22" rx="3" fill="none" stroke="var(--hl-edge)" stroke-width="0.85" />
+      <circle cx="32.5" cy="37" r="4" class="hl-hi" />
+      <rect x="49" y="26" width="21" height="22" rx="3" fill="none" stroke="var(--hl-edge)" stroke-width="0.85" />
+      <rect x="55.5" y="33" width="8" height="8" rx="1.5" class="hl-hi" />
+      <rect x="76" y="26" width="21" height="22" rx="3" fill="none" stroke="var(--hl-mid)" stroke-width="0.85" stroke-dasharray="2.5 2" />
+      <polygon points="86.5,32.5 90.5,37 86.5,41.5 82.5,37" class="hl-edge" />
+      <text x="14" y="69" class="t-mono-tag">IDEA</text>
+    </g>
+
+    <!-- Downward chevron from Blueprints to Copy CTA -->
+    <path d="M301 190 L306 195 L311 190" class="chevron" />
+
+    <!-- 3. Bottom-Right: One-Click Copy Prompt + .md Export -->
+    <g transform="translate(182, 202)">
+      <rect x="0" y="0" width="180" height="40" rx="10" fill="var(--blue-solid)" stroke="none" />
+      <!-- Hairline copy icon -->
+      <rect x="25" y="15" width="8" height="10" rx="1.5" fill="none" stroke="var(--on-solid)" stroke-width="1.2" />
+      <path d="M22 21 V13 A1.5 1.5 0 0 1 23.5 11.5 H30" fill="none" stroke="var(--on-solid)" stroke-width="1.2" stroke-linecap="round" />
+      <text x="42" y="24.5" class="t-pill">Copy Brief Prompt</text>
+
+      <rect x="188" y="0" width="60" height="40" rx="10" class="card" />
+      <text x="218" y="24.5" text-anchor="middle" class="t-mono-ink">.md</text>
+    </g>
+
+    <!-- Card footer divider & metadata -->
+    <line x1="18" y1="260" x2="430" y2="260" stroke="var(--border)" stroke-width="1" />
+    <text x="18" y="284" class="t-mono-tag">4 SHAPES · 1 CARD · LOCAL-ONLY</text>
+    <text x="430" y="284" text-anchor="end" class="t-mono-tag">EXPORT .MD</text>
   </g>
 </svg>
