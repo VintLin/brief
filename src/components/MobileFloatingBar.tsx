@@ -29,10 +29,7 @@ export function MobileFloatingBar({
           className="font-mono-label truncate text-[12px]"
           style={{ color: "var(--muted)" }}
         >
-          {scenarioLabel} ·{" "}
-          {missingCount > 0
-            ? `还有 ${missingCount} 项未填`
-            : `${filledFields}/${TOTAL_DRAFT_FIELDS} 已填`}
+          {scenarioLabel} · {filledFields}/{TOTAL_DRAFT_FIELDS}
         </span>
 
         <button

@@ -1374,56 +1374,56 @@ export function getRegionMeta(
   switch (region) {
     case "identity":
       return {
-        tag: "REGION / 顶栏与定位",
-        hint: "影响：顶部标题栏与一句话定位"
+        tag: "顶栏与定位",
+        hint: "顶部标题栏与一句话定位"
       };
     case "context":
       return {
-        tag: "REGION / 用户与入口",
-        hint: "影响：使用对象、场景入口与痛点起点"
+        tag: "用户与痛点",
+        hint: "使用对象、场景入口与痛点"
       };
     case "features":
       return {
-        tag: `REGION / 核心功能 · ${filledFeatures}/3 项`,
-        hint: "影响：主画布核心模块（已填几条，实线激活几块）"
+        tag: `核心功能 · ${filledFeatures}/3`,
+        hint: "主画布核心模块"
       };
     case "guardrail":
       return {
-        tag: "REGION / 范围边界",
-        hint: "影响：外围边界围栏，约束 AI 不做多余功能"
+        tag: "范围边界",
+        hint: "第一版不做的边界"
       };
     case "shell":
       return {
-        tag: "REGION / 视觉壳层",
-        hint: "影响：外框壳层、布局骨架与交互手感"
+        tag: "视觉壳层",
+        hint: "外框壳层与布局质感"
       };
     case "acceptance":
       return {
-        tag: "REGION / 验收闭环",
-        hint: "影响：底部验收校验层与完成自检"
+        tag: "验收闭环",
+        hint: "底部验收校验"
       };
     case "morphology":
     default: {
       const morphologyMap: Record<ScenarioId, { tag: string; hint: string }> = {
         web: {
-          tag: "MORPHOLOGY / 网页应用",
-          hint: "浏览器视窗 + Bento 功能块 · 悬停图元或聚焦字段查看联动"
+          tag: "网页应用",
+          hint: "浏览器视窗与核心模块"
         },
         desktop: {
-          tag: "MORPHOLOGY / 桌面软件",
-          hint: "原生三栏窗口 + 离线数据库 · 悬停图元或聚焦字段查看联动"
+          tag: "桌面软件",
+          hint: "三栏窗口与离线存储"
         },
         "cli-ts": {
-          tag: "MORPHOLOGY / 命令行 · 交互式",
-          hint: "终端窗口 + 方向键交互菜单 · 悬停图元或聚焦字段查看联动"
+          tag: "命令行 · 交互式",
+          hint: "终端与交互菜单"
         },
         "cli-rust": {
-          tag: "MORPHOLOGY / 命令行 · 高性能",
-          hint: "指令入口 → 单文件核心 → 输出分支 · 悬停图元或聚焦字段查看联动"
+          tag: "命令行 · 高性能",
+          hint: "命令入口与单文件核心"
         },
         general: {
-          tag: "MORPHOLOGY / 极简原型",
-          hint: "轻量化画布 + 核心模块积木 · 悬停图元或聚焦字段查看联动"
+          tag: "极简原型",
+          hint: "轻量化结构原型"
         }
       };
       return morphologyMap[scenarioId];

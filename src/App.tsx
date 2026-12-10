@@ -165,20 +165,10 @@ export function App() {
     <div className="flex min-h-screen flex-col pb-16 lg:pb-0">
       <TopBar theme={theme} onToggleTheme={handleToggleTheme} />
 
-      <main className="mx-auto w-full max-w-[1160px] flex-1 px-5 py-7 sm:px-8 sm:py-10">
-        <div className="mb-7 max-w-[39rem]">
-          <p
-            className="font-mono-label m-0 mb-1.5 text-[12px] tracking-[0.02em]"
-            style={{ color: "var(--muted)" }}
-          >
-            AI 需求提示词生成器
-          </p>
-          <p className="m-0 text-[15px]" style={{ color: "var(--body)" }}>
-            用大白话回答下面 9 个问题，直接复制发给 Coding Agent，配套技术选型与约束会自动附带。
-          </p>
-        </div>
+      <main className="mx-auto w-full max-w-[1160px] flex-1 px-5 py-6 sm:px-8 sm:py-8">
+        <h1 className="sr-only">Brief — AI 需求提示词生成器</h1>
 
-        <div className="grid grid-cols-1 gap-8 lg:grid-cols-[minmax(0,1.08fr)_minmax(0,0.92fr)] lg:items-start">
+        <div className="grid grid-cols-1 gap-7 lg:grid-cols-[minmax(0,1.08fr)_minmax(0,0.92fr)] lg:items-start">
           <DraftForm
             scenarioId={state.scenarioId}
             draft={state.draft}
@@ -210,7 +200,7 @@ export function App() {
       <footer className="border-t py-5" style={{ borderColor: "var(--line)" }}>
         <div className="mx-auto flex max-w-[1160px] flex-wrap items-center justify-between gap-3 px-5 text-[12.5px] sm:px-8">
           <span className="font-mono-label" style={{ color: "var(--muted)" }}>
-            仅保存在本机浏览器 · 不上传服务器
+            仅存本地 · 不上传
           </span>
           <div className="flex items-center gap-4" style={{ color: "var(--muted)" }}>
             <a

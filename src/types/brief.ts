@@ -34,7 +34,6 @@ export interface PresetFields {
 export interface ScenarioTemplate {
   id: ScenarioId;
   shortLabel: string;
-  plainDesc: string;
   isCli: boolean;
   exampleDraft: DraftFields;
   defaultPreset: PresetFields;

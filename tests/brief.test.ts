@@ -32,8 +32,8 @@ describe("Product types and built-in engineering presets", () => {
     expect(SCENARIOS.map((s) => s.shortLabel)).toEqual([
       "网页应用",
       "桌面软件",
-      "命令行工具 · 交互式",
-      "命令行工具 · 高性能单文件",
+      "命令行 · 交互式",
+      "命令行 · 高性能",
       "还不确定"
     ]);
   });
@@ -153,12 +153,12 @@ describe("Feature list bounds and blueprint region metadata", () => {
   });
 
   it("maps form regions to concise blueprint labels", () => {
-    expect(getRegionMeta("identity", "web", 3).tag).toBe("REGION / 顶栏与定位");
-    expect(getRegionMeta("features", "web", 2).tag).toBe("REGION / 核心功能 · 2/3 项");
-    expect(getRegionMeta("guardrail", "desktop", 3).tag).toBe("REGION / 范围边界");
-    expect(getRegionMeta("shell", "cli-ts", 3).tag).toBe("REGION / 视觉壳层");
-    expect(getRegionMeta("acceptance", "cli-rust", 3).tag).toBe("REGION / 验收闭环");
-    expect(getRegionMeta(null, "general", 1).tag).toBe("MORPHOLOGY / 极简原型");
+    expect(getRegionMeta("identity", "web", 3).tag).toBe("顶栏与定位");
+    expect(getRegionMeta("features", "web", 2).tag).toBe("核心功能 · 2/3");
+    expect(getRegionMeta("guardrail", "desktop", 3).tag).toBe("范围边界");
+    expect(getRegionMeta("shell", "cli-ts", 3).tag).toBe("视觉壳层");
+    expect(getRegionMeta("acceptance", "cli-rust", 3).tag).toBe("验收闭环");
+    expect(getRegionMeta(null, "general", 1).tag).toBe("极简原型");
   });
 });
 

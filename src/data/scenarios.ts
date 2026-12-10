@@ -4,7 +4,6 @@ export const SCENARIOS: ScenarioTemplate[] = [
   {
     id: "web",
     shortLabel: "网页应用",
-    plainDesc: "浏览器打开的网站 / 工具",
     isCli: false,
     exampleDraft: {
       projectName: "我的日常数据看板",
@@ -50,7 +49,6 @@ export const SCENARIOS: ScenarioTemplate[] = [
   {
     id: "desktop",
     shortLabel: "桌面软件",
-    plainDesc: "Mac / Windows 安装包，离线可用",
     isCli: false,
     exampleDraft: {
       projectName: "离线知识卡片工作台",
@@ -95,8 +93,7 @@ export const SCENARIOS: ScenarioTemplate[] = [
   },
   {
     id: "cli-ts",
-    shortLabel: "命令行工具 · 交互式",
-    plainDesc: "终端运行，带方向键菜单",
+    shortLabel: "命令行 · 交互式",
     isCli: true,
     exampleDraft: {
       projectName: "配置同步助手 / 命令名：mytool",
@@ -137,8 +134,7 @@ export const SCENARIOS: ScenarioTemplate[] = [
   },
   {
     id: "cli-rust",
-    shortLabel: "命令行工具 · 高性能单文件",
-    plainDesc: "终端运行，极速/适合 AI 调用",
+    shortLabel: "命令行 · 高性能",
     isCli: true,
     exampleDraft: {
       projectName: "本地索引检索工具 / 命令名：fastindex",
@@ -181,7 +177,6 @@ export const SCENARIOS: ScenarioTemplate[] = [
   {
     id: "general",
     shortLabel: "还不确定",
-    plainDesc: "让 AI 选最简单、零成本的方案",
     isCli: false,
     exampleDraft: {
       projectName: "个人灵感与待办整理器",

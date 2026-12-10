@@ -29,7 +29,7 @@ interface TextFieldConfig {
   number: string;
   region: BlueprintRegion;
   label: string;
-  hint: string;
+  placeholder: string;
   multiline?: boolean;
   rows?: number;
 }
@@ -47,7 +47,6 @@ export function DraftForm({
   onRegionBlur
 }: DraftFormProps) {
   const template = getScenarioTemplate(scenarioId);
-  const example = template.exampleDraft;
 
   const topFields: TextFieldConfig[] = [
     {
@@ -55,16 +54,16 @@ export function DraftForm({
       number: "02",
       region: "identity",
       label: "项目叫什么",
-      hint: template.isCli
-        ? "起个直白的名字，顺便带上命令行名字（例如：配置同步助手 / 命令名：mytool）"
-        : "给这个小工具起个直白好记的名字"
+      placeholder: template.isCli
+        ? "起个直白名字并带上命令名，如：配置同步助手 / 命令名：mytool"
+        : "给这个工具起个直白好记的名字"
     },
     {
       key: "summary",
       number: "03",
       region: "identity",
-      label: "一句话说它是什么",
-      hint: "说清它帮谁解决什么问题",
+      label: "一句话介绍",
+      placeholder: "说清它帮谁解决什么问题",
       multiline: true,
       rows: 2
     },
@@ -72,8 +71,8 @@ export function DraftForm({
       key: "audience",
       number: "04",
       region: "context",
-      label: "给谁用、在哪用",
-      hint: "比如：主要我自己用，平时在电脑浏览器或终端里打开",
+      label: "给谁用",
+      placeholder: "谁来用、在哪用（如：主要自己用，在电脑浏览器或终端打开）",
       multiline: true,
       rows: 2
     },
@@ -81,8 +80,8 @@ export function DraftForm({
       key: "painPoint",
       number: "05",
       region: "context",
-      label: "现在怎么凑合的（痛点）",
-      hint: "以前没有它时怎么处理？现在最烦的是哪一步",
+      label: "现在的痛点",
+      placeholder: "现在怎么凑合处理的，最烦哪一步",
       multiline: true,
       rows: 2
     }
@@ -93,8 +92,8 @@ export function DraftForm({
       key: "nonGoals",
       number: "07",
       region: "guardrail",
-      label: "第一版明确不要什么",
-      hint: "提前划清边界，防止 AI 擅自加上登录、云同步或复杂设置",
+      label: "第一版不要什么",
+      placeholder: "提前划清边界，防止 AI 擅自加功能（如：不要登录、不要云同步）",
       multiline: true,
       rows: 2
     },
@@ -102,10 +101,10 @@ export function DraftForm({
       key: "appearance",
       number: "08",
       region: "shell",
-      label: "长什么样 / 什么感觉",
-      hint: template.isCli
-        ? "平时输出什么样子、要不要交互菜单或报错提示"
-        : "简单说喜欢的质感或布局，例如：干净的三栏布局、支持浅/深色切换",
+      label: "长什么样",
+      placeholder: template.isCli
+        ? "输出格式、是否要方向键菜单或报错提示"
+        : "喜欢的布局或风格（如：三栏布局、支持浅/深色切换）",
       multiline: true,
       rows: 2
     },
@@ -113,8 +112,8 @@ export function DraftForm({
       key: "acceptance",
       number: "09",
       region: "acceptance",
-      label: "怎么算做完（验收标准）",
-      hint: "写一个你能亲自走一遍的具体场景，跑通就算合格",
+      label: "怎么算做完",
+      placeholder: "写一个你能亲自走一遍的具体场景，跑通就算合格",
       multiline: true,
       rows: 2
     }
@@ -135,21 +134,18 @@ export function DraftForm({
     return (
       <div
         key={field.key}
-        className="rounded-[var(--radius-lg)] border p-4 transition-colors"
-        style={{
-          borderColor: isRegionFocused ? "var(--line-strong)" : "var(--line)",
-          backgroundColor: "var(--surface)"
-        }}
+        className="border-t px-4 py-3.5 sm:px-5 sm:py-4"
+        style={{ borderColor: "var(--line)" }}
       >
-        <div className="mb-1 flex items-center justify-between gap-2">
+        <div className="mb-2 flex items-center justify-between gap-2">
           <label
             htmlFor={`field-${field.key}`}
-            className="flex items-center gap-2 text-[14px] font-medium"
+            className="flex items-center gap-2 text-[13.5px] font-medium"
             style={{ color: "var(--ink)" }}
           >
             <span
-              className="font-mono-label text-[12px] font-normal"
-              style={{ color: "var(--muted)" }}
+              className="font-mono-label text-[12px] font-normal transition-colors"
+              style={{ color: isRegionFocused ? "var(--ink)" : "var(--muted)" }}
             >
               {field.number}
             </span>
@@ -158,52 +154,38 @@ export function DraftForm({
           {isEmpty && (
             <span
               className="font-mono-label text-[11px]"
-              style={{ color: "var(--muted)" }}
+              style={{ color: "var(--subtle)" }}
             >
               未填
             </span>
           )}
         </div>
 
-        <p className="mb-2.5 text-[12.5px] leading-relaxed" style={{ color: "var(--muted)" }}>
-          {field.hint}
-        </p>
-
         {field.multiline ? (
           <textarea
             id={`field-${field.key}`}
             rows={field.rows ?? 2}
             value={value}
-            placeholder={example[field.key]}
+            placeholder={field.placeholder}
             onFocus={() => onRegionFocus(field.region)}
             onChange={(e) => {
               onRegionFocus(field.region);
               onUpdateField(field.key, e.target.value);
             }}
-            className="w-full resize-y rounded-[var(--radius-md)] border px-3 py-2 text-[14px] leading-relaxed transition-colors focus:outline-none"
-            style={{
-              borderColor: "var(--line)",
-              backgroundColor: "var(--bg)",
-              color: "var(--ink)"
-            }}
+            className="ds-input resize-y"
           />
         ) : (
           <input
             id={`field-${field.key}`}
             type="text"
             value={value}
-            placeholder={example[field.key]}
+            placeholder={field.placeholder}
             onFocus={() => onRegionFocus(field.region)}
             onChange={(e) => {
               onRegionFocus(field.region);
               onUpdateField(field.key, e.target.value);
             }}
-            className="w-full rounded-[var(--radius-md)] border px-3 py-2 text-[14px] transition-colors focus:outline-none"
-            style={{
-              borderColor: "var(--line)",
-              backgroundColor: "var(--bg)",
-              color: "var(--ink)"
-            }}
+            className="ds-input"
           />
         )}
       </div>
@@ -211,50 +193,40 @@ export function DraftForm({
   };
 
   const featuresEmpty = draft.features.every((f) => f.trim().length === 0);
+  const featuresFocused = focusedRegion === "features";
+  const morphologyFocused = focusedRegion === "morphology";
 
   return (
     <form
       onSubmit={(e) => e.preventDefault()}
       onBlur={handleContainerBlur}
-      className="space-y-3"
+      className="ds-frame"
     >
-      {/* 01: 产品类型单选列表 */}
-      <fieldset
-        id="scenario-group"
-        className="rounded-[var(--radius-lg)] border p-4 transition-colors"
-        style={{
-          borderColor:
-            focusedRegion === "morphology" ? "var(--line-strong)" : "var(--line)",
-          backgroundColor: "var(--surface)"
-        }}
-      >
-        <legend className="sr-only">你想做什么类型的产品？</legend>
-        <div className="mb-1 flex items-center gap-2 text-[14px] font-medium" style={{ color: "var(--ink)" }}>
+      {/* 01: 产品类型 */}
+      <fieldset id="scenario-group" className="px-4 py-3.5 sm:px-5 sm:py-4">
+        <legend className="sr-only">产品类型</legend>
+        <div className="mb-2.5 flex items-center gap-2 text-[13.5px] font-medium" style={{ color: "var(--ink)" }}>
           <span
-            className="font-mono-label text-[12px] font-normal"
-            style={{ color: "var(--muted)" }}
+            className="font-mono-label text-[12px] font-normal transition-colors"
+            style={{ color: morphologyFocused ? "var(--ink)" : "var(--muted)" }}
           >
             01
           </span>
-          <span>你想做什么类型的产品？</span>
+          <span>产品类型</span>
         </div>
-        <p className="mb-3 text-[12.5px] leading-relaxed" style={{ color: "var(--muted)" }}>
-          选一个最接近的形态，配套技术方案会自动附进提示词里
-        </p>
 
-        <div
-          className="overflow-hidden rounded-[var(--radius-md)] border"
-          style={{ borderColor: "var(--line)" }}
-        >
+        <div className="flex flex-wrap gap-1.5">
           {SCENARIOS.map((item) => {
             const selected = item.id === scenarioId;
             return (
               <label
                 key={item.id}
-                className="flex cursor-pointer items-center gap-3 border-b px-3.5 py-2.5 transition-colors last:border-b-0"
+                className="inline-flex cursor-pointer items-center rounded-[var(--radius-sm)] border px-2.5 py-1 text-[13px] transition-colors has-[:focus-visible]:ring-1 has-[:focus-visible]:ring-[var(--ink)]"
                 style={{
-                  backgroundColor: selected ? "var(--surface-subtle)" : "var(--bg)",
-                  borderColor: "var(--line)"
+                  borderColor: selected ? "var(--ink)" : "var(--line)",
+                  backgroundColor: selected ? "var(--surface-subtle)" : "transparent",
+                  color: selected ? "var(--ink)" : "var(--body)",
+                  fontWeight: selected ? 500 : 400
                 }}
               >
                 <input
@@ -269,34 +241,7 @@ export function DraftForm({
                   }}
                   className="sr-only"
                 />
-                <span
-                  aria-hidden="true"
-                  className="flex h-3.5 w-3.5 shrink-0 items-center justify-center rounded-full border"
-                  style={{
-                    borderColor: selected ? "var(--ink)" : "var(--line-strong)"
-                  }}
-                >
-                  {selected && (
-                    <span
-                      className="h-1.5 w-1.5 rounded-full"
-                      style={{ backgroundColor: "var(--ink)" }}
-                    />
-                  )}
-                </span>
-                <span className="min-w-0 flex-1">
-                  <span
-                    className="block text-[13.5px] font-medium leading-snug"
-                    style={{ color: selected ? "var(--ink)" : "var(--body)" }}
-                  >
-                    {item.shortLabel}
-                  </span>
-                  <span
-                    className="block text-[12px] leading-snug"
-                    style={{ color: "var(--muted)" }}
-                  >
-                    {item.plainDesc}
-                  </span>
-                </span>
+                <span>{item.shortLabel}</span>
               </label>
             );
           })}
@@ -305,47 +250,39 @@ export function DraftForm({
 
       {topFields.map(renderTextField)}
 
-      {/* 06: 第一版必须有的功能（最多 3 条） */}
+      {/* 06: 第一版核心功能 */}
       <div
-        className="rounded-[var(--radius-lg)] border p-4 transition-colors"
-        style={{
-          borderColor:
-            focusedRegion === "features" ? "var(--line-strong)" : "var(--line)",
-          backgroundColor: "var(--surface)"
-        }}
+        className="border-t px-4 py-3.5 sm:px-5 sm:py-4"
+        style={{ borderColor: "var(--line)" }}
       >
-        <div className="mb-1 flex items-center justify-between gap-2">
+        <div className="mb-2 flex items-center justify-between gap-2">
           <div
-            className="flex items-center gap-2 text-[14px] font-medium"
+            className="flex items-center gap-2 text-[13.5px] font-medium"
             style={{ color: "var(--ink)" }}
           >
             <span
-              className="font-mono-label text-[12px] font-normal"
-              style={{ color: "var(--muted)" }}
+              className="font-mono-label text-[12px] font-normal transition-colors"
+              style={{ color: featuresFocused ? "var(--ink)" : "var(--muted)" }}
             >
               06
             </span>
-            <span>第一版必须有的功能（最多 3 条）</span>
+            <span>第一版核心功能</span>
           </div>
           {featuresEmpty && (
             <span
               className="font-mono-label text-[11px]"
-              style={{ color: "var(--muted)" }}
+              style={{ color: "var(--subtle)" }}
             >
               未填
             </span>
           )}
         </div>
 
-        <p className="mb-3 text-[12.5px] leading-relaxed" style={{ color: "var(--muted)" }}>
-          每条写清楚“做什么、看到什么”，越少越容易一次做对
-        </p>
-
         <div className="space-y-2">
           {draft.features.map((feature, index) => (
             <div key={index} className="flex items-center gap-2">
               <span
-                className="font-mono-label flex h-8 w-6 shrink-0 items-center justify-center text-[12px]"
+                className="font-mono-label w-4 shrink-0 text-center text-[12px]"
                 style={{ color: "var(--muted)" }}
               >
                 {index + 1}
@@ -355,18 +292,17 @@ export function DraftForm({
                 type="text"
                 aria-label={`第一版核心功能 ${index + 1}`}
                 value={feature}
-                placeholder={example.features[index] ?? "写清楚做什么、看到什么"}
+                placeholder={
+                  index === 0
+                    ? "写清做什么、看到什么（1–3 条，越少越容易一次做对）"
+                    : "继续补充一条核心功能"
+                }
                 onFocus={() => onRegionFocus("features")}
                 onChange={(e) => {
                   onRegionFocus("features");
                   onUpdateFeature(index, e.target.value);
                 }}
-                className="min-w-0 flex-1 rounded-[var(--radius-md)] border px-3 py-1.5 text-[14px] transition-colors focus:outline-none"
-                style={{
-                  borderColor: "var(--line)",
-                  backgroundColor: "var(--bg)",
-                  color: "var(--ink)"
-                }}
+                className="ds-input min-w-0 flex-1 py-1.5"
               />
               <button
                 type="button"
@@ -376,12 +312,8 @@ export function DraftForm({
                 }}
                 title={draft.features.length <= 1 ? "清空本条" : "删除这条功能"}
                 aria-label={draft.features.length <= 1 ? "清空本条" : `删除第 ${index + 1} 条功能`}
-                className="inline-flex h-8 w-8 shrink-0 cursor-pointer items-center justify-center rounded-[var(--radius-md)] border transition-colors"
-                style={{
-                  borderColor: "var(--line)",
-                  backgroundColor: "transparent",
-                  color: "var(--muted)"
-                }}
+                className="inline-flex h-8 w-8 shrink-0 cursor-pointer items-center justify-center rounded-[var(--radius-sm)] transition-colors hover:bg-[var(--surface-subtle)]"
+                style={{ color: "var(--muted)" }}
               >
                 <Trash2 className="h-3.5 w-3.5" />
               </button>
@@ -396,7 +328,7 @@ export function DraftForm({
               onRegionFocus("features");
               onAddFeature();
             }}
-            className="mt-2.5 inline-flex cursor-pointer items-center gap-1.5 rounded-[var(--radius-md)] border border-dashed px-3 py-1.5 text-[12.5px] transition-colors"
+            className="mt-2 inline-flex cursor-pointer items-center gap-1.5 rounded-[var(--radius-sm)] border border-dashed px-2.5 py-1 text-[12px] transition-colors"
             style={{
               borderColor: "var(--line-strong)",
               color: "var(--body)"
@@ -404,7 +336,7 @@ export function DraftForm({
           >
             <Plus className="h-3.5 w-3.5" />
             <span>
-              添加一条功能（{draft.features.length}/{MAX_FEATURES}）
+              添加一条 ({draft.features.length}/{MAX_FEATURES})
             </span>
           </button>
         )}

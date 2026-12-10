@@ -195,3 +195,32 @@ html.dark .ds-frame::after,
 :root[data-theme="dark"] .ds-frame::after {
   box-shadow: 0 1px 0 0 rgb(255 255 255 / 0.05) inset;
 }
+
+.ds-input {
+  width: 100%;
+  border-radius: var(--radius-sm);
+  border: 1px solid var(--line);
+  background-color: color-mix(in srgb, var(--surface-subtle) 58%, transparent);
+  color: var(--ink);
+  font-size: 0.875rem;
+  line-height: 1.6;
+  padding: 0.5rem 0.75rem;
+  transition:
+    border-color 160ms ease,
+    background-color 160ms ease;
+}
+
+.ds-input::placeholder {
+  color: var(--subtle);
+}
+
+.ds-input:focus {
+  outline: none;
+  border-color: var(--line-strong);
+  background-color: var(--bg);
+}
+
+.ds-input:focus-visible {
+  outline: none;
+  border-color: var(--ink);
+}
