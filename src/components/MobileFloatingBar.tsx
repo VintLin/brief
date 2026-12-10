@@ -24,7 +24,7 @@ export function MobileFloatingBar({
         backgroundColor: "rgb(var(--bg-rgb) / 0.94)"
       }}
     >
-      <div className="mx-auto flex max-w-[1160px] items-center justify-between gap-3">
+      <div className="mx-auto flex max-w-[1080px] items-center justify-between gap-3">
         <span
           className="font-mono-label truncate text-[12px]"
           style={{ color: "var(--muted)" }}

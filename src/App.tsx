@@ -165,7 +165,7 @@ export function App() {
     <div className="flex min-h-screen flex-col pb-16 lg:pb-0">
       <TopBar theme={theme} onToggleTheme={handleToggleTheme} />
 
-      <main className="mx-auto w-full max-w-[1160px] flex-1 px-5 py-6 sm:px-8 sm:py-8">
+      <main className="mx-auto w-full max-w-[1080px] flex-1 px-5 py-6 sm:px-8 sm:py-8">
         <h1 className="sr-only">Brief — AI 需求提示词生成器</h1>
 
         <div className="grid grid-cols-1 gap-7 lg:grid-cols-[minmax(0,1.08fr)_minmax(0,0.92fr)] lg:items-start">
@@ -197,30 +197,6 @@ export function App() {
           />
         </div>
       </main>
-
-      <footer className="border-t py-5" style={{ borderColor: "var(--line)" }}>
-        <div className="mx-auto flex max-w-[1160px] flex-wrap items-center justify-between gap-3 px-5 text-[12.5px] sm:px-8">
-          <span className="font-mono-label" style={{ color: "var(--muted)" }}>
-            仅存本地 · 不上传
-          </span>
-          <div className="flex items-center gap-4" style={{ color: "var(--muted)" }}>
-            <a
-              href="https://vintlin.com/posts/agent-starter-prompt-templates/"
-              className="ds-link text-[12.5px]"
-            >
-              配套博文
-            </a>
-            <a
-              href="https://github.com/VintLin/brief"
-              target="_blank"
-              rel="noopener noreferrer"
-              className="ds-link text-[12.5px]"
-            >
-              GitHub
-            </a>
-          </div>
-        </div>
-      </footer>
 
       <MobileFloatingBar
         scenarioLabel={activeTemplate.shortLabel}
