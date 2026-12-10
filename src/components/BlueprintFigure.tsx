@@ -724,7 +724,7 @@ export function BlueprintFigure({
       {/* ===================================================================== */}
       {scenarioId === "cli" && (
         <g>
-          {/* 终端窗口外框与反差底纹 (appearance -> shell) */}
+          {/* 终端窗口外框：与网页/桌面一致的通透底色 (appearance -> shell) */}
           <g {...regionHandlers("shell")}>
             <rect
               x="44"
@@ -739,54 +739,53 @@ export function BlueprintFigure({
               vectorEffect="non-scaling-stroke"
               style={TRANSITION_STYLE}
             />
-            {/* 稍深/反差终端底纹，让终端感一眼突出 */}
-            <rect
-              x="44"
-              y="34"
-              width="332"
-              height="198"
-              rx="8"
-              fill="var(--ink)"
-              fillOpacity={isShell ? 0.08 : 0.055}
-              pointerEvents="none"
-              style={TRANSITION_STYLE}
-            />
+            {isShell && (
+              <rect
+                x="44"
+                y="34"
+                width="332"
+                height="198"
+                rx="8"
+                fill="var(--ink)"
+                fillOpacity={0.035}
+                pointerEvents="none"
+              />
+            )}
           </g>
 
-          {/* 顶部极简终端栏：左上 >_ 符号 + 标题 (identity) */}
+          {/* 顶部极简终端栏：左上 >_ 线框图标 + 实时标题/命令名 + 1px 底部分隔线 (identity) */}
           <g {...regionHandlers("identity")}>
             <path
-              d="M44 42 A8 8 0 0 1 52 34 H368 A8 8 0 0 1 376 42 V64 H44 Z"
+              d="M44 42 A8 8 0 0 1 52 34 H368 A8 8 0 0 1 376 42 V62 H44 Z"
               fill="var(--ink)"
-              fillOpacity={highlightFillOpacity(isIdentity, 0.03)}
+              fillOpacity={highlightFillOpacity(isIdentity, 0)}
               style={TRANSITION_STYLE}
             />
             <line
               x1="44"
-              y1="64"
+              y1="62"
               x2="376"
-              y2="64"
+              y2="62"
               stroke={isIdentity ? "var(--ink)" : "var(--line)"}
               strokeWidth={1}
               vectorEffect="non-scaling-stroke"
               style={TRANSITION_STYLE}
             />
-            <text
-              x="56"
-              y="53"
-              fontSize="10.5"
-              fontFamily="var(--font-mono)"
-              fontWeight={600}
-              fill={isIdentity ? "var(--ink)" : "var(--muted)"}
-              fillOpacity={isIdentity ? 1 : 0.85}
+            <path
+              d="M57 44 L62 48 L57 52 M65 52 H71"
+              fill="none"
+              stroke={isIdentity ? "var(--ink)" : "var(--muted)"}
+              strokeOpacity={isIdentity ? 1 : 0.78}
+              strokeWidth={1.2}
+              strokeLinecap="round"
+              strokeLinejoin="round"
+              vectorEffect="non-scaling-stroke"
               style={TRANSITION_STYLE}
-            >
-              &gt;_
-            </text>
+            />
             <g clipPath="url(#bp-cli-title-clip)">
               <text
                 x="80"
-                y="53"
+                y="51.5"
                 fontSize="10.5"
                 fontFamily="var(--font-mono)"
                 fontWeight={isIdentity ? 600 : 400}
@@ -799,60 +798,73 @@ export function BlueprintFigure({
             </g>
           </g>
 
-          {/* 顶部一行等宽命令行：$ <项目名/命令> + 方块光标 (audience / painPoint -> context) */}
+          {/* 正文高留白命令提示行：$ <命令名> + 精致细光标 (audience / painPoint -> context) */}
           <g {...regionHandlers("context")}>
             <rect
-              x="56"
+              x="58"
               y="76"
-              width="308"
-              height="30"
+              width="304"
+              height="28"
               rx="5"
               fill="var(--ink)"
-              fillOpacity={highlightFillOpacity(isContext, 0.02)}
-              stroke={isContext ? "var(--ink)" : "var(--line)"}
-              strokeOpacity={isContext ? 1 : 1}
+              fillOpacity={highlightFillOpacity(isContext, 0)}
+              stroke={isContext ? "var(--ink)" : "transparent"}
+              strokeOpacity={isContext ? 0.55 : 0}
               strokeWidth={1}
+              vectorEffect="non-scaling-stroke"
+              style={TRANSITION_STYLE}
+            />
+            <line
+              x1="58"
+              y1="108"
+              x2="362"
+              y2="108"
+              stroke={isContext ? "var(--ink)" : "var(--line)"}
+              strokeOpacity={isContext ? 0.55 : 0.75}
+              strokeWidth={1}
+              strokeDasharray="2 3"
               vectorEffect="non-scaling-stroke"
               style={TRANSITION_STYLE}
             />
             <g clipPath="url(#bp-cli-cmd-clip)">
               <text
-                x="68"
-                y="95"
+                x="64"
+                y="94"
                 fontSize="11"
                 fontFamily="var(--font-mono)"
                 style={TRANSITION_STYLE}
               >
                 <tspan
                   fill={isContext ? "var(--ink)" : "var(--muted)"}
-                  fillOpacity={isContext ? 1 : 0.85}
+                  fillOpacity={isContext ? 1 : 0.8}
                 >
                   ${" "}
                 </tspan>
                 <tspan
-                  fill={isContext ? "var(--ink)" : "var(--ink)"}
-                  fillOpacity={isContext ? 1 : hasProjectName ? 0.85 : 0.45}
+                  fill="var(--ink)"
+                  fillOpacity={isContext ? 1 : hasProjectName ? 0.88 : 0.45}
                   fontWeight={500}
                 >
                   {preview.command}
                 </tspan>
                 <tspan
                   fill={isContext ? "var(--ink)" : "var(--muted)"}
-                  fillOpacity={isContext ? 0.95 : 0.55}
+                  fillOpacity={isContext ? 0.9 : 0.55}
+                  fontWeight={300}
                 >
                   {" "}
-                  █
+                  │
                 </tspan>
               </text>
             </g>
             <text
-              x="352"
-              y="94.5"
+              x="356"
+              y="93.5"
               textAnchor="end"
               fontSize="9"
               fontFamily="var(--font-mono)"
               fill={isContext ? "var(--ink)" : "var(--muted)"}
-              fillOpacity={isContext ? 0.9 : 0.6}
+              fillOpacity={isContext ? 0.85 : 0.55}
               style={TRANSITION_STYLE}
             >
               --help
@@ -862,16 +874,16 @@ export function BlueprintFigure({
           {/* 下方 3 行简洁子命令输出行 (› 01 / › 02 / › 03) (features) */}
           <g {...regionHandlers("features")}>
             <rect
-              x="56"
-              y="116"
-              width="308"
-              height="104"
+              x="58"
+              y="118"
+              width="304"
+              height="102"
               rx="5"
               fill="transparent"
             />
             {[0, 1, 2].map((idx) => {
               const filled = idx < filledFeatures;
-              const y = 118 + idx * 34;
+              const y = 120 + idx * 34;
               const rowStroke = isFeatures
                 ? "var(--ink)"
                 : filled
@@ -882,19 +894,23 @@ export function BlueprintFigure({
                   ? 1
                   : 0.45
                 : filled
-                  ? 0.55
-                  : 0.95;
+                  ? 0.45
+                  : 0.85;
+              const lineEndX = idx === 0 ? 256 : idx === 1 ? 228 : 244;
+              const tagEndX = idx === 1 ? 344 : 352;
 
               return (
                 <g key={idx}>
                   <rect
-                    x="56"
+                    x="58"
                     y={y}
-                    width="308"
-                    height="27"
+                    width="304"
+                    height="26"
                     rx="4"
                     fill="var(--ink)"
-                    fillOpacity={isFeatures && filled ? 0.05 : 0}
+                    fillOpacity={
+                      isFeatures && filled ? 0.045 : filled ? 0.015 : 0
+                    }
                     stroke={rowStroke}
                     strokeOpacity={rowOpacity}
                     strokeWidth={1}
@@ -904,8 +920,8 @@ export function BlueprintFigure({
                   />
                   <text
                     x="68"
-                    y={y + 17}
-                    fontSize="10"
+                    y={y + 16.5}
+                    fontSize="9.5"
                     fontFamily="var(--font-mono)"
                     fill={isFeatures && filled ? "var(--ink)" : "var(--muted)"}
                     fillOpacity={filled ? (isFeatures ? 1 : 0.85) : 0.4}
@@ -914,24 +930,24 @@ export function BlueprintFigure({
                     › 0{idx + 1}
                   </text>
                   <line
-                    x1="104"
-                    y1={y + 13.5}
-                    x2={idx === 1 ? 268 : 292}
-                    y2={y + 13.5}
-                    stroke={rowStroke}
-                    strokeOpacity={filled ? (isFeatures ? 0.95 : 0.65) : 0.45}
+                    x1="102"
+                    y1={y + 13}
+                    x2={lineEndX}
+                    y2={y + 13}
+                    stroke={filled ? "var(--ink)" : "var(--line)"}
+                    strokeOpacity={filled ? (isFeatures ? 0.9 : 0.45) : 0.7}
                     strokeWidth={1}
                     strokeDasharray={filled ? undefined : "2.5 2.5"}
                     vectorEffect="non-scaling-stroke"
                     style={TRANSITION_STYLE}
                   />
                   <line
-                    x1="312"
-                    y1={y + 13.5}
-                    x2="350"
-                    y2={y + 13.5}
+                    x1="316"
+                    y1={y + 13}
+                    x2={tagEndX}
+                    y2={y + 13}
                     stroke={rowStroke}
-                    strokeOpacity={filled ? (isFeatures ? 0.65 : 0.35) : 0.35}
+                    strokeOpacity={filled ? (isFeatures ? 0.6 : 0.3) : 0.45}
                     strokeWidth={1}
                     strokeDasharray={filled ? undefined : "2.5 2.5"}
                     vectorEffect="non-scaling-stroke"
