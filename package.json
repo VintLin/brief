@@ -1,0 +1,31 @@
+{
+  "name": "brief",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "AI 需求说明书生成器：把想法整理成 Coding Agent 一读就懂的结构化需求文档",
+  "scripts": {
+    "dev": "vite",
+    "build": "vite build",
+    "preview": "vite preview",
+    "check": "tsc --noEmit",
+    "test": "vitest run",
+    "deploy:pages": "npm run check && npm run build && gh-pages -d dist --branch gh-pages --dotfiles --nojekyll"
+  },
+  "dependencies": {
+    "lucide-react": "^0.511.0",
+    "react": "^19.1.0",
+    "react-dom": "^19.1.0"
+  },
+  "devDependencies": {
+    "@tailwindcss/vite": "^4.1.7",
+    "@types/react": "^19.1.4",
+    "@types/react-dom": "^19.1.2",
+    "@vitejs/plugin-react": "^4.4.1",
+    "gh-pages": "^6.3.0",
+    "tailwindcss": "^4.1.7",
+    "typescript": "^5.8.3",
+    "vite": "^6.3.5",
+    "vitest": "^3.1.4"
+  }
+}
