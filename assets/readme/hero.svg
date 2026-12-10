@@ -1,0 +1,154 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 340" width="960" height="340" role="img" aria-labelledby="svg-title svg-desc">
+  <title id="svg-title">Brief: AI Prompt &amp; Spec Generator for Coding Agents</title>
+  <desc id="svg-desc">Turn plain-language product ideas into structured prompts that Claude Code, Codex, and Cursor understand immediately.</desc>
+  <defs>
+    <pattern id="dot-grid" width="20" height="20" patternUnits="userSpaceOnUse">
+      <circle cx="1" cy="1" r="0.85" fill="var(--grid-dot)" />
+    </pattern>
+    <filter id="tactile-shadow" x="-6%" y="-6%" width="112%" height="118%">
+      <feDropShadow dx="0" dy="1" stdDeviation="2" flood-color="#09090B" flood-opacity="0.05" />
+    </filter>
+    <marker id="arrow-neutral" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+      <path d="M 1 1.5 L 8.5 5 L 1 8.5 z" fill="var(--connector)" />
+    </marker>
+    <marker id="arrow-blue" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+      <path d="M 1 1.5 L 8.5 5 L 1 8.5 z" fill="var(--blue-stroke)" />
+    </marker>
+    <marker id="arrow-amber" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+      <path d="M 1 1.5 L 8.5 5 L 1 8.5 z" fill="var(--amber-stroke)" />
+    </marker>
+    <marker id="arrow-emerald" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+      <path d="M 1 1.5 L 8.5 5 L 1 8.5 z" fill="var(--emerald-stroke)" />
+    </marker>
+    <marker id="arrow-rose" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+      <path d="M 1 1.5 L 8.5 5 L 1 8.5 z" fill="var(--rose-stroke)" />
+    </marker>
+    <marker id="arrow-violet" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+      <path d="M 1 1.5 L 8.5 5 L 1 8.5 z" fill="var(--violet-stroke)" />
+    </marker>
+  </defs>
+  <style>
+    :root {
+      --canvas: #FFFFFF; --canvas-border: rgba(9, 9, 11, 0.09);
+      --surface: #FFFFFF; --surface-subtle: #F4F4F2; --surface-muted: #ECECE8;
+      --grid-dot: rgba(24, 24, 27, 0.075); --bevel-top: rgba(255, 255, 255, 0.65);
+      --ink: #09090B; --body: #5C5C66; --muted: #71717A; --subtle: #A1A1AA;
+      --marker: #FFD43B; --marker-ink: #09090B;
+      --border: rgba(9, 9, 11, 0.09); --border-strong: rgba(9, 9, 11, 0.17); --connector: #5C5C66;
+      --hl-hi: #232327; --hl-edge: #A4A4AC; --hl-mid: #C3C3C9; --hl-lo: #E0E0E4; --hl-plate: #FFFFFF;
+      --blue-fill: #EFF6FF; --blue-strong: #DBEAFE; --blue-stroke: #60A5FA; --blue-solid: #2563EB; --blue-text: #1D4ED8;
+      --amber-fill: #FFFBEB; --amber-strong: #FEF3C7; --amber-stroke: #F59E0B; --amber-solid: #D97706; --amber-text: #B45309;
+      --emerald-fill: #ECFDF5; --emerald-strong: #D1FAE5; --emerald-stroke: #34D399; --emerald-solid: #059669; --emerald-text: #047857;
+      --rose-fill: #FFF1F2; --rose-strong: #FFE4E6; --rose-stroke: #FB7185; --rose-solid: #E11D48; --rose-text: #BE123C;
+      --violet-fill: #F5F3FF; --violet-strong: #EDE9FE; --violet-stroke: #A78BFA; --violet-solid: #7C3AED; --violet-text: #6D28D9;
+      --on-solid: #FFFFFF;
+    }
+    @media (prefers-color-scheme: dark) {
+      :root:not([data-theme="light"]) {
+        --canvas: #050505; --canvas-border: rgba(255, 255, 255, 0.09);
+        --surface: #1B1B20; --surface-subtle: #232329; --surface-muted: #2A2A32;
+        --grid-dot: rgba(255, 255, 255, 0.08); --bevel-top: rgba(255, 255, 255, 0.07);
+        --ink: #F4F4F5; --body: #B4B4BC; --muted: #82828C; --subtle: #52525B;
+        --marker: #FFD43B; --marker-ink: #18181B;
+        --border: rgba(255, 255, 255, 0.12); --border-strong: rgba(255, 255, 255, 0.22); --connector: #A1A1AA;
+        --hl-hi: #D8DEE9; --hl-edge: #737782; --hl-mid: #50535C; --hl-lo: #383A42; --hl-plate: #1B1B20;
+        --blue-fill: rgba(96, 165, 250, 0.16); --blue-strong: rgba(96, 165, 250, 0.24); --blue-stroke: #60A5FA; --blue-solid: #3B82F6; --blue-text: #93C5FD;
+        --amber-fill: rgba(251, 146, 60, 0.16); --amber-strong: rgba(251, 146, 60, 0.24); --amber-stroke: #FB923C; --amber-solid: #F97316; --amber-text: #FDBA74;
+        --emerald-fill: rgba(52, 211, 153, 0.15); --emerald-strong: rgba(52, 211, 153, 0.23); --emerald-stroke: #34D399; --emerald-solid: #10B981; --emerald-text: #6EE7B7;
+        --rose-fill: rgba(251, 113, 133, 0.16); --rose-strong: rgba(251, 113, 133, 0.24); --rose-stroke: #FB7185; --rose-solid: #F43F5E; --rose-text: #FDA4AF;
+        --violet-fill: rgba(167, 139, 250, 0.16); --violet-strong: rgba(167, 139, 250, 0.24); --violet-stroke: #A78BFA; --violet-solid: #8B5CF6; --violet-text: #C4B5FD;
+      }
+    }
+    svg[data-theme="dark"] {
+      --canvas: #050505; --canvas-border: rgba(255, 255, 255, 0.09);
+      --surface: #1B1B20; --surface-subtle: #232329; --surface-muted: #2A2A32;
+      --grid-dot: rgba(255, 255, 255, 0.08); --bevel-top: rgba(255, 255, 255, 0.07);
+      --ink: #F4F4F5; --body: #B4B4BC; --muted: #82828C; --subtle: #52525B;
+      --marker: #FFD43B; --marker-ink: #18181B;
+      --border: rgba(255, 255, 255, 0.12); --border-strong: rgba(255, 255, 255, 0.22); --connector: #A1A1AA;
+      --hl-hi: #D8DEE9; --hl-edge: #737782; --hl-mid: #50535C; --hl-lo: #383A42; --hl-plate: #1B1B20;
+      --blue-fill: rgba(96, 165, 250, 0.16); --blue-strong: rgba(96, 165, 250, 0.24); --blue-stroke: #60A5FA; --blue-solid: #3B82F6; --blue-text: #93C5FD;
+      --amber-fill: rgba(251, 146, 60, 0.16); --amber-strong: rgba(251, 146, 60, 0.24); --amber-stroke: #FB923C; --amber-solid: #F97316; --amber-text: #FDBA74;
+      --emerald-fill: rgba(52, 211, 153, 0.15); --emerald-strong: rgba(52, 211, 153, 0.23); --emerald-stroke: #34D399; --emerald-solid: #10B981; --emerald-text: #6EE7B7;
+      --rose-fill: rgba(251, 113, 133, 0.16); --rose-strong: rgba(251, 113, 133, 0.24); --rose-stroke: #FB7185; --rose-solid: #F43F5E; --rose-text: #FDA4AF;
+      --violet-fill: rgba(167, 139, 250, 0.16); --violet-strong: rgba(167, 139, 250, 0.24); --violet-stroke: #A78BFA; --violet-solid: #8B5CF6; --violet-text: #C4B5FD;
+    }
+    svg, text { -webkit-font-smoothing: antialiased; -moz-osx-font-smoothing: grayscale; font-synthesis: none; }
+    text { font-family: "Inter Variable", Inter, -apple-system, BlinkMacSystemFont, "PingFang SC", "Noto Sans SC", "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif; font-weight: 400; }
+    .t-display { font-size: 24px; font-weight: 500; letter-spacing: -0.02em; fill: var(--ink); }
+    .t-title { font-size: 17px; font-weight: 500; letter-spacing: -0.01em; fill: var(--ink); }
+    .t-heading { font-size: 14px; font-weight: 500; letter-spacing: -0.01em; fill: var(--ink); }
+    .t-body { font-size: 13px; font-weight: 400; fill: var(--body); }
+    .t-sub { font-size: 12.5px; font-weight: 400; fill: var(--muted); }
+    .t-pill { font-size: 12.5px; font-weight: 500; fill: var(--on-solid); }
+    .t-tag { font-size: 11px; font-weight: 500; letter-spacing: 0.01em; fill: var(--body); }
+    .t-mono { font-family: "DM Mono", ui-monospace, "SFMono-Regular", Menlo, Monaco, Consolas, monospace; font-size: 12.5px; font-weight: 400; letter-spacing: 0.02em; fill: var(--muted); }
+    .t-mono-ink { font-family: "DM Mono", ui-monospace, "SFMono-Regular", Menlo, Monaco, Consolas, monospace; font-size: 12.5px; font-weight: 400; letter-spacing: 0.02em; fill: var(--ink); }
+    .t-mono-tag { font-family: "DM Mono", ui-monospace, "SFMono-Regular", Menlo, Monaco, Consolas, monospace; font-size: 11px; font-weight: 400; letter-spacing: 0.02em; fill: var(--muted); }
+    .t-mono-lg { font-family: "DM Mono", ui-monospace, "SFMono-Regular", Menlo, Monaco, Consolas, monospace; font-size: 15px; font-weight: 400; fill: var(--ink); }
+    .t-marker { font-size: 13px; font-weight: 400; fill: var(--marker-ink); }
+    .ds-marker-path { fill: none; stroke: var(--marker); }
+    .c-ink { fill: var(--ink); } .c-body { fill: var(--body); } .c-muted { fill: var(--muted); }
+    .c-blue { fill: var(--blue-text); } .c-amber { fill: var(--amber-text); } .c-emerald { fill: var(--emerald-text); } .c-rose { fill: var(--rose-text); } .c-violet { fill: var(--violet-text); }
+    .card { fill: var(--surface); stroke: var(--border-strong); stroke-width: 1; filter: url(#tactile-shadow); }
+    .card-subtle { fill: var(--surface-subtle); stroke: var(--border); stroke-width: 1; }
+    .conn { fill: none; stroke: var(--connector); stroke-width: 1.15; stroke-linecap: round; stroke-linejoin: round; }
+    .conn-dash { fill: none; stroke: var(--connector); stroke-width: 1.15; stroke-dasharray: 5 4; stroke-linecap: round; stroke-linejoin: round; }
+    .chevron { fill: none; stroke: var(--connector); stroke-width: 1.35; stroke-linecap: round; stroke-linejoin: round; }
+    .hl-hi { fill: none; stroke: var(--hl-hi); stroke-width: 1.15; stroke-linecap: round; stroke-linejoin: round; vector-effect: non-scaling-stroke; }
+    .hl-edge { fill: none; stroke: var(--hl-edge); stroke-width: 0.9; stroke-linecap: round; stroke-linejoin: round; vector-effect: non-scaling-stroke; }
+    .hl-mid { fill: none; stroke: var(--hl-mid); stroke-width: 0.9; stroke-linecap: round; stroke-linejoin: round; vector-effect: non-scaling-stroke; }
+    .hl-lo { fill: none; stroke: var(--hl-lo); stroke-width: 0.9; stroke-linecap: round; stroke-linejoin: round; vector-effect: non-scaling-stroke; }
+    .hl-plate { fill: var(--hl-plate); stroke: var(--hl-edge); stroke-width: 0.9; stroke-linejoin: round; vector-effect: non-scaling-stroke; }
+    .hl-sil { fill: var(--hl-plate); stroke: var(--hl-edge); stroke-width: 0.9; stroke-linejoin: round; stroke-linecap: round; vector-effect: non-scaling-stroke; }
+    .hl-hi-plate { fill: var(--hl-plate); stroke: var(--hl-hi); stroke-width: 0.9; stroke-linejoin: round; stroke-linecap: round; vector-effect: non-scaling-stroke; }
+    .hl-lo-plate { fill: var(--hl-plate); stroke: var(--hl-lo); stroke-width: 0.9; stroke-linejoin: round; stroke-linecap: round; vector-effect: non-scaling-stroke; }
+    .hl-crease { fill: none; stroke: var(--hl-mid); stroke-width: 0.9; stroke-linejoin: round; stroke-linecap: round; vector-effect: non-scaling-stroke; }
+    .hl-edge-line { fill: none; stroke: var(--hl-edge); stroke-width: 0.9; stroke-linejoin: round; stroke-linecap: round; vector-effect: non-scaling-stroke; }
+    .hl-hi-line { fill: none; stroke: var(--hl-hi); stroke-width: 0.9; stroke-linejoin: round; stroke-linecap: round; vector-effect: non-scaling-stroke; }
+    .hl-lo-line { fill: none; stroke: var(--hl-lo); stroke-width: 0.9; stroke-linejoin: round; stroke-linecap: round; vector-effect: non-scaling-stroke; }
+  </style>
+  <rect x="0.5" y="0.5" width="959" height="339" rx="14" fill="var(--canvas)" stroke="var(--canvas-border)" stroke-width="1" />
+  <rect x="1" y="1" width="958" height="338" rx="13.5" fill="url(#dot-grid)" />
+  <g>
+    <rect x="48" y="48" width="232" height="26" rx="13" fill="var(--blue-fill)" stroke="none" />
+    <text x="164" y="65" text-anchor="middle" class="t-mono-tag c-blue">STATIC WEB APP · LOCAL-FIRST</text>
+
+    <text x="48" y="114" class="t-display">Brief</text>
+    <text x="48" y="144" class="t-body">Turn plain-language ideas into structured Coding Agent prompts.</text>
+
+    <rect x="48" y="176" width="124" height="30" rx="15" fill="var(--blue-fill)" stroke="none" />
+    <text x="110" y="195" text-anchor="middle" class="t-tag c-blue">9-Question Form</text>
+    <rect x="182" y="176" width="112" height="30" rx="15" fill="var(--emerald-fill)" stroke="none" />
+    <text x="238" y="195" text-anchor="middle" class="t-tag c-emerald">Live Blueprint</text>
+    <rect x="304" y="176" width="96" height="30" rx="15" fill="var(--amber-fill)" stroke="none" />
+    <text x="352" y="195" text-anchor="middle" class="t-tag c-amber">Local-Only</text>
+
+    <g transform="translate(48, 238)">
+      <rect x="0" y="0" width="416" height="44" rx="12" class="card" />
+      <text x="20" y="27" class="t-mono">LIVE</text>
+      <text x="64" y="27" class="t-mono-ink">https://vintlin.com/brief/</text>
+    </g>
+  </g>
+
+  <g transform="translate(488, 28)">
+    <rect x="0" y="0" width="428" height="284" rx="14" class="card" />
+    <g data-hairline-component="window">
+      <path d="M88.79 151.32L89.62 149.17L91.75 147.25L164.15 100.92L167.35 99.42L171.32 98.5L175.67 98.23L179.97 98.65L183.8 99.71L333.84 158.32L336.83 159.92L338.68 161.91L339.21 164.08L339.21 171.36L338.38 173.51L336.25 175.42L263.85 221.76L260.65 223.25L256.68 224.18L252.33 224.44L248.03 224.02L244.2 222.96L94.16 164.35L91.17 162.75L89.32 160.77L88.79 158.59Z" class="hl-sil" />
+      <path d="M339.21 164.08L338.38 166.23L336.25 168.15L263.85 214.48L260.65 215.98L256.68 216.9L252.33 217.17L248.03 216.75L244.2 215.69L94.16 157.08L91.17 155.48L89.32 153.49" class="hl-crease" />
+      <path d="M159.46 106.19L327.15 171.7" class="hl-lo-line" />
+      <circle cx="180.46" cy="106.4" r="1.8" fill="var(--hl-edge)" />
+      <circle cx="191.49" cy="110.71" r="1.8" fill="var(--hl-edge)" />
+      <circle cx="202.52" cy="115.02" r="1.8" fill="var(--hl-edge)" />
+      <path d="M102.25 141.23L102.75 139.94L104.02 138.79L154.01 106.8L155.94 105.9L158.32 105.35L160.93 105.19L163.51 105.44L165.8 106.08L205.52 121.59L207.31 122.55L208.42 123.74L208.74 125.05L208.74 129.9L208.24 131.19L206.97 132.34L156.98 164.33L155.05 165.23L152.67 165.78L150.06 165.94L147.48 165.69L145.19 165.05L105.47 149.54L103.68 148.58L102.57 147.39L102.25 146.08Z" class="hl-sil" />
+      <path d="M208.74 125.05L208.24 126.34L206.97 127.49L156.98 159.48L155.05 160.38L152.67 160.93L150.06 161.09L147.48 160.84L145.19 160.2L105.47 144.69L103.68 143.73L102.57 142.54" class="hl-crease" />
+      <path d="M195.54 141.41L196.04 140.12L197.31 138.97L218 125.73L219.92 124.84L222.3 124.28L224.91 124.12L227.49 124.37L229.79 125.01L307.02 155.18L308.81 156.14L309.92 157.33L310.24 158.63L310.24 164.7L309.74 165.99L308.46 167.14L287.78 180.37L285.86 181.27L283.47 181.83L280.86 181.99L278.29 181.73L275.99 181.1L198.76 150.93L196.97 149.97L195.86 148.78L195.54 147.47Z" class="hl-hi-plate" />
+      <path d="M287.78 174.31L285.86 175.21L283.47 175.76L280.86 175.92L278.29 175.67L275.99 175.04L198.76 144.87L196.97 143.91L195.86 142.72L195.54 141.41L196.04 140.12L197.31 138.97L218 125.73L219.92 124.84L222.3 124.28L224.91 124.12L227.49 124.37L229.79 125.01L307.02 155.18L308.81 156.14L309.92 157.33L310.24 158.63L309.74 159.92L308.46 161.07Z" fill="var(--blue-fill)" stroke="none" />
+      <path d="M310.24 158.63L309.74 159.92L308.46 161.07L287.78 174.31L285.86 175.21L283.47 175.76L280.86 175.92L278.29 175.67L275.99 175.04L198.76 144.87L196.97 143.91L195.86 142.72" class="hl-edge-line" />
+      <path d="M166.23 166.23L166.73 164.94L168.01 163.79L180.08 156.07L182 155.17L184.38 154.62L186.99 154.46L189.57 154.71L191.87 155.34L269.09 185.51L270.88 186.47L271.99 187.66L272.31 188.97L272.31 193.82L271.81 195.11L270.54 196.26L258.47 203.98L256.55 204.87L254.17 205.43L251.56 205.59L248.98 205.34L246.68 204.7L169.46 174.53L167.66 173.57L166.55 172.38L166.23 171.08Z" class="hl-sil" />
+      <path d="M272.31 188.97L271.81 190.26L270.54 191.41L258.47 199.13L256.55 200.02L254.17 200.58L251.56 200.74L248.98 200.49L246.68 199.85L169.46 169.68L167.66 168.72L166.55 167.53" class="hl-crease" />
+    </g>
+    <text x="20" y="266" class="t-mono-tag">WEB · DESKTOP · CLI</text>
+    <text x="408" y="266" text-anchor="end" class="t-mono-tag">REACT 19 + VITE</text>
+  </g>
+</svg>

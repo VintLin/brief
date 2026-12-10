@@ -1,41 +1,72 @@
-# Brief — AI 需求提示词生成器
+<p align="right">
+  <strong>English</strong> · <a href="./README.zh-CN.md">简体中文</a>
+</p>
 
-把你的大白话想法整理成 Claude Code、Codex、Cursor 等 Coding Agent 一读就懂的结构化需求提示词。
+<p align="center">
+  <img src="./assets/readme/hero.svg" width="100%" alt="Brief: static local-first AI prompt and spec generator for coding agents">
+</p>
 
-- **线上地址**：<https://vintlin.com/brief/>
-- **配套博文**：[AI 开发提示词模版](https://vintlin.com/posts/agent-starter-prompt-templates/)
+<p align="center">
+  <a href="https://vintlin.com/brief/"><img src="https://img.shields.io/badge/live-vintlin.com%2Fbrief-2563EB?style=flat-square" alt="Live Demo"></a>
+  <img src="https://img.shields.io/badge/React-19-0F172A?style=flat-square" alt="React 19">
+  <img src="https://img.shields.io/badge/Vite-6-646CFF?style=flat-square" alt="Vite 6">
+  <img src="https://img.shields.io/badge/Tailwind_CSS-v4-06B6D4?style=flat-square" alt="Tailwind CSS v4">
+</p>
 
-## 核心特性
+Turn plain-language product ideas into structured requirement prompts that Claude Code, Codex, and Cursor can act on right away.
 
-- **极简 9 题表单**：第 1 题用大白话选择产品类型（网页应用、桌面软件、命令行工具、还不确定），后 8 题聚焦目标、痛点、最多 3 条核心功能、边界与验收标准。
-- **工程规范自动内置**：沟通方式、本地数据存储、推荐技术栈与组件库链接、做事方式等工程预设全部随产品类型自动拼入最终提示词，不在页面展示复杂技术选项。
-- **交互式正视 Hairline 蓝图**：右侧画布根据产品类型实时展示对应形态的极简正视 1px 线框图（浏览器窗口 / 三栏桌面窗口 / 终端窗口 / 虚线草图）；聚焦或悬停左侧字段时高亮对应部位，并支持点击图元反向聚焦输入框。
-- **智能切换与纯本地暂存**：切换产品类型时保留已修改业务字段，未修改字段自动切换对应示例；所有草稿仅保存在本机浏览器 `localStorage`，支持一键复制提示词与下载 `.md`。
+Try it live at **[vintlin.com/brief](https://vintlin.com/brief/)** (companion post: [AI Starter Prompt Templates](https://vintlin.com/posts/agent-starter-prompt-templates/)).
 
-## 本地开发与验证
+## Showcase
+
+<p align="center">
+  <img src="./assets/readme/preview.png" width="100%" alt="Brief web app showing the 9-question plain-language form alongside the interactive hairline blueprint and prompt export actions">
+</p>
+
+## Features
+
+- **9-Question Plain-Language Form**: Start by choosing a product shape (web app, desktop app, CLI tool, or undecided), then fill in 8 focused prompts covering goals, pain points, up to 3 core features, boundaries, and acceptance criteria.
+- **Built-In Engineering Defaults**: Communication style, local data storage, recommended stack and UI links, and working conventions are automatically assembled into the generated prompt based on product type—keeping technical clutter out of the form.
+- **Interactive Hairline Blueprint**: The live front-elevation 1px schematic (browser window, 3-pane desktop app, terminal, or dashed sketch) highlights the matching region as you focus or hover fields, and lets you click any region to jump back to its input.
+- **Smart Preset Switching & Local-Only Drafts**: Switching product types preserves your edited business fields while refreshing untouched examples. Drafts stay strictly in your browser's `localStorage`, with one-click copy and `.md` download.
+
+## Quick Start
 
 ```bash
-# 安装依赖
 npm install
-
-# 启动本地开发服务器
 npm run dev
+```
 
-# 类型检查
+Verify types, tests, and production bundle:
+
+```bash
 npm run check
-
-# 运行单元测试
 npm test
-
-# 构建生产包
 npm run build
+```
 
-# 部署到 GitHub Pages（gh-pages 分支）
+Deploy to GitHub Pages (`gh-pages` branch):
+
+```bash
 npm run deploy:pages
 ```
 
-## 文档
+## Architecture & Docs
 
-- [领域术语表（GLOSSARY.md）](./GLOSSARY.md)
-- [架构决策：纯静态本地运行与 GitHub Pages 子路径挂载](./docs/adr/0001-static-client-and-gh-pages-subpath.md)
-- [Agent 协作约定（AGENTS.md）](./AGENTS.md)
+- **Stack**: React 19, TypeScript 5.8, Vite 6, Tailwind CSS v4, Vitest, and `lucide-react`.
+- **Privacy & Hosting Boundary**: Pure static client with zero external draft uploads; configured with `base: "/brief/"` for GitHub Pages subpath hosting.
+- **Documentation**: [`AGENTS.md`](./AGENTS.md) · [`GLOSSARY.md`](./GLOSSARY.md) · [`docs/adr/0001-static-client-and-gh-pages-subpath.md`](./docs/adr/0001-static-client-and-gh-pages-subpath.md).
+
+## Star History
+
+<a href="https://www.star-history.com/#VintLin/brief&Date">
+ <picture>
+   <source media="(prefers-color-scheme: dark)" srcset="https://api.star-history.com/svg?repos=VintLin/brief&type=Date&theme=dark" />
+   <source media="(prefers-color-scheme: light)" srcset="https://api.star-history.com/svg?repos=VintLin/brief&type=Date" />
+   <img alt="Star History Chart" src="https://api.star-history.com/svg?repos=VintLin/brief&type=Date" />
+ </picture>
+</a>
+
+## License
+
+Private repository — all rights reserved unless a license file is added upon public release.
